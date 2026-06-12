@@ -110,7 +110,7 @@ Configuration5_Item7=CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full
 PcbPrintPreferences5=
 
 [PublishSettings]
-OutputFilePath2=C:\Users\chris.carlson\Desktop\New Vault Working\Altium Designer Template\Project Template\Project Outputs\Documentation\
+OutputFilePath2=Project Outputs\Documentation\
 ReleaseManaged2=1
 OutputBasePath2=Project Outputs
 OutputPathMedia2=Documentation
@@ -160,7 +160,7 @@ MarkPins3=1
 MarkNetLabels3=1
 MarkPortsId3=1
 WebOutputMediumType3=FS
-OutputDirectory3=C:\Documents and Settings\samuel.sattel\Desktop\KODAK\Sandbox\Unit Output files\WebOutput
+OutputDirectory3=Project Outputs\Documentation\WebOutput
 OutputFilePath4=Project Outputs\
 ReleaseManaged4=1
 OutputBasePath4=Project Outputs
@@ -176,7 +176,7 @@ OutputFileNameSpecial4=
 OpenOutput4=1
 
 [GeneratedFilesSettings]
-RelativeOutputPath2=C:\Users\chris.carlson\Desktop\New Vault Working\Altium Designer Template\Project Template\Project Outputs\Documentation\
+RelativeOutputPath2=Project Outputs\Documentation\
 OpenOutputs2=1
 RelativeOutputPath3=
 OpenOutputs3=1

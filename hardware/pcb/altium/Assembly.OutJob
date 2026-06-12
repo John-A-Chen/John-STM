@@ -143,7 +143,7 @@ Configuration5_Name1=OutputConfigurationParameter1
 Configuration5_Item1=AssyAdjacencyDistance=250000|AssyGenerateCSVFormat=False|AssyGenerateIPCFormat=True|AssyGenerateSpreadSheetFormat=True|AssyGenerateTextFormat=False|AssyOutlineLayer=56|AssyOutputAdjancencies=True|AssyOutputBoardOutline=True|AssyOutputTraces=False|AssyReportBottomLayerTestpoints=True|AssyReportTopLayerTestpoints=True|AssyUnits=Imperial|Record=TestPointView
 
 [PublishSettings]
-OutputFilePath2=C:\Users\chris.carlson\Desktop\New Vault Working\Altium Designer Template\Project Template\Project Outputs\Assembly\
+OutputFilePath2=Project Outputs\Assembly\
 ReleaseManaged2=1
 OutputBasePath2=Project Outputs
 OutputPathMedia2=Assembly
@@ -170,7 +170,7 @@ ShowComponentParameters2=1
 GlobalBookmarks2=0
 PDFACompliance2=Disabled
 PDFVersion2=Default
-OutputFilePath3=C:\Users\chris.carlson\Desktop\New Vault Working\Altium Designer Template\Project Template\Project Outputs\Assembly\
+OutputFilePath3=Project Outputs\Assembly\
 ReleaseManaged3=1
 OutputBasePath3=Project Outputs
 OutputPathMedia3=Assembly
@@ -220,8 +220,8 @@ MarkPins4=1
 MarkNetLabels4=1
 MarkPortsId4=1
 WebOutputMediumType4=FS
-OutputDirectory4=C:\Users\Public\Documents\Altium\Size B Template\Manufacturing Documentation\Assembly\
-OutputFilePath5=C:\Users\chris.carlson\Desktop\New Vault Working\Altium Designer Template\Project Template\Project Outputs\Assembly\
+OutputDirectory4=Project Outputs\Assembly\WebOutput
+OutputFilePath5=Project Outputs\Assembly\
 ReleaseManaged5=1
 OutputBasePath5=Project Outputs
 OutputPathMedia5=Assembly
@@ -234,7 +234,7 @@ OutputFileNameMulti5==PCB_PART_NUMBER
 UseOutputNameForMulti5=0
 OutputFileNameSpecial5=
 OpenOutput5=1
-OutputFilePath6=C:\Users\chris.carlson\Desktop\New Vault Working\Altium Designer Template\Project Template\Project Outputs\Assembly\
+OutputFilePath6=Project Outputs\Assembly\
 ReleaseManaged6=1
 OutputBasePath6=Project Outputs
 OutputPathMedia6=Assembly
@@ -249,13 +249,13 @@ OutputFileNameSpecial6=
 OpenOutput6=1
 
 [GeneratedFilesSettings]
-RelativeOutputPath2=C:\Users\chris.carlson\Desktop\New Vault Working\Altium Designer Template\Project Template\Project Outputs\Assembly\
+RelativeOutputPath2=Project Outputs\Assembly\
 OpenOutputs2=1
-RelativeOutputPath3=C:\Users\chris.carlson\Desktop\New Vault Working\Altium Designer Template\Project Template\Project Outputs\Assembly\
+RelativeOutputPath3=Project Outputs\Assembly\
 OpenOutputs3=1
 RelativeOutputPath4=
 OpenOutputs4=1
-RelativeOutputPath5=C:\Users\chris.carlson\Desktop\New Vault Working\Altium Designer Template\Project Template\Project Outputs\Assembly\
+RelativeOutputPath5=Project Outputs\Assembly\
 OpenOutputs5=1
 AddToProject5=1
 TimestampFolder5=0
@@ -265,7 +265,7 @@ OpenGerberOutput5=0
 OpenNCDrillOutput5=0
 OpenIPCOutput5=0
 EnableReload5=0
-RelativeOutputPath6=C:\Users\chris.carlson\Desktop\New Vault Working\Altium Designer Template\Project Template\Project Outputs\Assembly\
+RelativeOutputPath6=Project Outputs\Assembly\
 OpenOutputs6=1
 AddToProject6=1
 TimestampFolder6=0

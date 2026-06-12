@@ -29,3 +29,7 @@ CompareHistory/
 
 # CAD editor temporary lock files
 ~$*
+
+# Local OS/editor noise
+Thumbs.db
+.DS_Store

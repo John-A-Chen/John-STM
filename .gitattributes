@@ -1,2 +1,24 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Hardware CAD and EDA binaries
+*.BomDoc binary
+*.Cam binary
+*.Dwf binary
+*.OutJob text
+*.PcbDoc binary
+*.PcbLib binary
+*.PCBDwf binary
+*.PrjPcb text
+*.RUL text
+*.SchDoc binary
+*.SLDASM binary
+*.SLDPRT binary
+*.STEP binary
+*.stp binary
+*.stl binary
+*.dxf binary
+*.jpg binary
+*.pdf binary
+*.xlsx binary
+*.zip binary
