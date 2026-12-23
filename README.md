@@ -1,47 +1,44 @@
-# John STM
+# STM32 Desk Cube
 
-Compact STM32L476-based hardware project with Altium PCB design files, enclosure CAD, mechanical parts, and generated manufacturing/reference exports.
+A small battery-powered clock, timer and desk toy. I designed the circuit board in Altium around an STM32L476, and the case in SolidWorks.
 
-## Repository Layout
+![Screen, circuit board and battery stacked up](docs/screenshots/PCB2%20Mockup%20A.png)
+
+[Read the full write-up on my portfolio](https://john-a-chen.github.io/projects/john-stm.html)
+
+**Status:** the board has been made, but the first order came with the wrong parts, so it has not been powered up yet. There is no firmware yet.
+
+## What is in it
+
+- 1.69 inch ST7789V2 screen
+- STM32L476 microcontroller
+- USB-C charging for a single lithium battery, with a 3.3 V regulator
+- Motion sensor, buttons, buzzer and vibration motor
+
+## Open the files
+
+| To see | Open |
+| --- | --- |
+| The board in Altium | `hardware/pcb/altium/John STM.PrjPcb` |
+| Schematics and layout without Altium | `hardware/pcb/exports/John STM.pdf` |
+| Parts list | `hardware/pcb/exports/John STM.xlsx` |
+| Case in SolidWorks | `hardware/enclosure/solidworks/` |
+| Case as STEP or DXF | `hardware/enclosure/exports/` |
+
+The schematic is split into three sheets: power, microcontroller and peripherals.
 
 ```text
-docs/
-  pcb/                 PCB notes and links to generated board outputs
-  enclosure/           Enclosure documentation notes
-  parts/               Part and module documentation notes
+docs/         notes and screenshots
 hardware/
-  pcb/
-    altium/            Altium project source files
-    exports/           Generated PCB reference/manufacturing exports
-  enclosure/
-    solidworks/        Editable enclosure CAD
-    exports/           STEP/DXF enclosure exports
-  parts/
-    actuators/         Buzzer and haptic motor CAD
-    batteries/         LiPo battery CAD
-    display-1-69-st7789v2/
-                       Display module vendor snapshot
+  pcb/        Altium project and exports
+  enclosure/  case CAD and exports
+  parts/      screen, battery, buzzer and motor models
 ```
 
-## Open The PCB Project
+Edit the files in `altium/` and `solidworks/`. Everything in an `exports/` folder is generated from them.
 
-Open the Altium project from:
+## What comes next
 
-```text
-hardware/pcb/altium/John STM.PrjPcb
-```
-
-The design is organised as a flat multi-sheet project with separate schematic sheets for power, MCU, and peripherals.
-
-## Current Reference Outputs
-
-- PCB PDF: `hardware/pcb/exports/John STM.pdf`
-- BOM spreadsheet: `hardware/pcb/exports/John STM.xlsx`
-- PCB fabrication/export archives: `hardware/pcb/exports/jj1.zip` and `hardware/pcb/exports/jj1(1).zip`
-- Enclosure STEP exports: `hardware/enclosure/exports/`
-
-## Notes For Contributors
-
-- Treat `hardware/pcb/altium/` and `hardware/enclosure/solidworks/` as the editable source areas.
-- Treat `hardware/pcb/exports/` and `hardware/enclosure/exports/` as generated or handoff outputs.
-- Altium `Project Outputs`, `History`, and `__Previews` folders are ignored by Git.
+- Order the right parts, then power it up one section at a time, starting with 3.3 V.
+- Write the firmware.
+- Do impedance calculations and tidy the silkscreen.
