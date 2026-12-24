@@ -33,3 +33,20 @@ CompareHistory/
 # Local OS/editor noise
 Thumbs.db
 .DS_Store
+
+# Board 3: board 2 sheets and layout kept beside it while redrawing. The originals are in hardware/pcb/altium/
+/hardware/pcb/altium-board3/Desk Cube Board 3.PcbDoc
+/hardware/pcb/altium-board3/MCU.SchDoc
+/hardware/pcb/altium-board3/Peripherals.SchDoc
+/hardware/pcb/altium-board3/Power.SchDoc
+
+# Libraries from the university and part suppliers aren't ours to share.
+# Every part is saved inside the sheets and board, so the project opens without them.
+/hardware/pcb/altium-board3/libraries/*
+!/hardware/pcb/altium-board3/libraries/AXP2101.PcbLib
+
+# Script run logs and simulator output
+/hardware/pcb/altium-board3/scripts/*.log
+/hardware/simulation/**/*.raw
+/hardware/simulation/**/*.log
+/hardware/simulation/**/*.net

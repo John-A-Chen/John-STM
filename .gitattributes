@@ -22,3 +22,10 @@
 *.pdf binary
 *.xlsx binary
 *.zip binary
+
+# Board 3 scripts, simulations and documents
+*.pas text
+*.asc -text
+*.asy -text
+*.csv text
+*.svg text
