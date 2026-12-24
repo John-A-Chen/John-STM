@@ -62,7 +62,7 @@ Edit the files in the Altium and `solidworks/` folders. Everything in an `export
 
 - Buy the screen and check its cable against the board.
 - Choose a real part number for every resistor and capacitor.
-- Tidy the silkscreen, then order the board.
+- Look over the routing and labels, then order the board.
 - Power it up one circuit at a time, then write the firmware.
 - Design the new case.
 
