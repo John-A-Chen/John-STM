@@ -1,0 +1,64 @@
+﻿Reference,Quantity,Part,Part number,Package,Fit,Note
+C1 C7 C10 C15 C21 C45 C47 C48,8,1 µF,,0603,Yes,
+C2 C3 C4 C5 C6 C8 C12 C13 C23 C24 C41 C46 C54,13,100 nF,,0603,Yes,
+C9 C11 C22,3,10 µF,,0603,Yes,
+C14 C16,2,10 µF 10 V,,0603,Yes,
+C17 C25,2,4.7 µF 10 V,,0603,Yes,
+C18,1,10 µF 16 V,,0603,Yes,
+C26,1,10 µF 10 V,,0805,Yes,
+C27 C28 C50 C51 C52,5,22 µF 10 V,,0805,Yes,
+C29 C42,2,100 nF 50 V,,0603,Yes,Starting value. Set from the measured coil
+C30,1,2.2 nF 50 V,,0603,Yes,Starting value. Set from the measured coil
+C31 C32,2,10 nF 50 V,,0603,Yes,
+C33 C34,2,47 nF 50 V,,0603,Yes,
+C35 C36,2,470 nF 25 V,,0603,Yes,
+C37 C38,2,10 µF 25 V,,0805,Yes,
+C39,1,100 nF 50 V,,0603,Yes,
+C40,1,10 µF 16 V,,0805,Yes,
+C43 C44,2,tuning capacitor,,0603,No,Coil tuning
+C49,1,1 nF,,0603,Yes,
+C53,1,1 µF,,0603,Yes,Order 16 V or higher. The simulated plug-in spike is 8.3 V
+D1 D2 D3,3,"ESD diode, 5 V",ESD9L5.0ST5G,SOD-923,Yes,
+D8,1,Yellow LED,150060YS75000,0603,Yes,
+D9,1,5 V TVS diode,,SOD-123FL,Yes,No part number set. Board 2 used SMF5.0A
+D10,1,Diode,1N4148W-7-F,SOD-123,Yes,For a magnetic buzzer. Leave off for a piezo
+F1,1,"Fuse, 2 A",,1206,Yes,"Data mismatch. Labelled 2 A, but the part behind it is a 500 mA SF-1206S050-2"
+FB1,1,"Ferrite, 120 Ω at 100 MHz",,0603,Yes,No part number set
+J1,1,USB-C port,217179-0001,,Yes,
+J3 J4 J5 J6 J8 J9 J10 J11 J12 J13,10,Solder point for a wire,5002,,Yes,
+J7,1,"Screen connector, 31 pin",AYF333135A,,Yes,Check against the real screen cable
+JP1,1,"3-pin header, 2.54 mm",61300311121,,Yes,
+L1,1,"Inductor, 0.47 µH",XFL4015-471MEC,,Yes,
+L2 L3,2,"Inductor, 1.2 µH",XFL4015-122MEC,,Yes,Data mismatch. Description behind it says 0.47 µH. Order the part number shown
+P2,1,"Battery plug, 2 pin",S2B-PH-K-S,,Yes,
+Q1 Q3 Q4,3,P-channel MOSFET,SSM3J328R,SOT-23F,Yes,
+Q2,1,N-channel MOSFET,AO3400A,SOT-23,Yes,
+R1 R3,2,5.1 kΩ,,0603,Yes,
+R2,1,10 kΩ,RC0603FR-0710KL,0603,Yes,
+R4 R8 R11 R26 R30,5,100 kΩ,,0603,Yes,
+R5 R9 R10 R36 R37,5,10 kΩ,,0603,Yes,
+R7 R38,2,1 kΩ,,0603,Yes,
+R18,1,0 Ω link,,0603,Yes,
+R19,1,0 Ω link,,0603,No,"Only for the linear U5, instead of R18"
+R20,1,10k NTC thermistor,NCU18XH103F6SRB,0603,Yes,
+R22,1,470 Ω,,0603,Yes,
+R23,1,0 Ω link,,0603,Yes,Fit after 3V3_PMU measures 3.3 V
+R24 R25 R28 R29,4,4.7 kΩ,,0603,Yes,
+R27,1,1 kΩ,,0603,No,"For a piezo buzzer, instead of D10"
+R31,1,680 kΩ,,0603,Yes,
+R32,1,91 kΩ,,0603,Yes,
+R33,1,20 kΩ,,0603,Yes,
+R34,1,68 Ω,,0603,Yes,
+R35,1,196 Ω,,0603,Yes,
+R39,1,0 Ω link,,0603,No,Only if the seller says screen pin 6 needs 3.3 V fed in
+SW1,1,Reset button,B3U-1000P,,Yes,
+SW2,1,Boot button,B3U-1000P,,Yes,
+SW3 SW4 SW5,3,Top button,EVQ-P46B3M,,Yes,
+TP5 TP7 TP10 TP11 TP12 TP13 TP14,7,"Test pad, bare copper",,,Yes,
+U1,1,Microcontroller,STM32U575CIT6,LQFP-48,Yes,
+U2,1,Vibration driver,DRV2605LTDGSRQ1,VSSOP-10,Yes,
+U4,1,Motion sensor,LIS2DW12TR,LGA-12,Yes,
+U5,1,"Charger, gauge and supplies",AXP2101,"QFN-40, 5 mm",Yes,"Ask the seller for the switching or linear version, then fit R18 or R19"
+U8,1,Speaker amplifier,PAM8302AASCR,MSOP-8,Yes,
+U9,1,Qi receiver,BQ51013BRHLR,VQFN-20,Yes,
+U10,1,Screen supply,TPS63802DLAR,VSON-10,Yes,

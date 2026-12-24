@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desk Cube • Engineering log</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#10161e;color:#d5dce4;font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:28px 20px 80px}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;padding-bottom:14px;margin-bottom:34px;border-bottom:1px solid #27313d}nav a{color:#9fadbd;text-decoration:none}nav a:hover{color:#f0f3f7}nav a[aria-current]{color:#f0f3f7;font-weight:600}
+h1,h2,h3{color:#f0f3f7;line-height:1.25}h1{font-size:30px;margin:0 0 14px}h2{font-size:22px;margin:44px 0 10px}h3{font-size:17px;margin:30px 0 6px}
+p{margin:0 0 12px;max-width:72ch}ul,ol{margin:0 0 12px;padding-left:22px;max-width:72ch}li{margin:5px 0}a{color:#6cb6ff}strong{color:#f0f3f7}code{font-size:.92em}
+.scroll,.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-bottom:12px}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid #27313d}
+th{font-weight:600;color:#f0f3f7}tr:first-child>th:not(:only-child):not([scope=row]),thead th{color:#9fadbd}
+figure{margin:18px 0 26px}figure img,figure svg{display:block;width:100%;height:auto;border-radius:6px}figcaption{font-size:14px;color:#9fadbd;margin-top:8px}
+.note{border-left:3px solid #f0b35c;padding:2px 0 2px 16px;margin:18px 0}.note p{margin:4px 0}
+.panel{background:#f0f4f9;color:#172e48;border-radius:6px;padding:14px}.wait{color:#f0b35c}.date{display:block;color:#9fadbd;font-size:15px;margin-top:34px}.date+h3{margin-top:0}
+.src{white-space:nowrap;font-size:13px;border-radius:4px;padding:2px 7px;background:#1d3246;color:#a9d0f5}.src.p{background:#3a2c17;color:#f3c98c}.src.b{background:#1b3529;color:#a5dcbd}
+.blank td:last-child{width:62%;height:42px}.req table,.wide table{min-width:680px}.req td:first-child{white-space:nowrap}
+footer{margin-top:48px;font-size:14px;color:#9fadbd}
+@media print{@page{size:A4;margin:14mm}:root{color-scheme:light}body{background:#fff;color:#1b2530;font-size:10pt}nav{display:none}main{max-width:none;padding:0}h1,h2,h3,strong,th,tr:first-child>th:not(:only-child):not([scope=row]),thead th{color:#0d2238}a{color:#1b4f86;text-decoration:none}th,td{border-color:#c9d3dd;padding:5px 8px 5px 0}figcaption,footer,.date{color:#4c5a68}h2,h3{break-after:avoid}figure,tr{break-inside:avoid}.src,.src.p,.src.b{background:#eef2f6;color:#1b2530}.scroll,.wide{overflow:visible}.req table,.wide table{min-width:0}}
+</style>
+<main><nav aria-label="Documents"><a href="index.html">Overview</a><a href="schematics.html">Schematics</a><a href="wiring.html">Wiring</a><a href="parts.html">Parts</a><a href="checks.html">Checks</a><a href="simulation.html">Simulation</a><a href="bring-up.html">First power-up</a><a href="requirements.html">Requirements</a><a href="log.html" aria-current="page">Log</a></nav>
+<h1>Engineering log</h1><p>What was done, what was found and what comes next. Newest first.</p><section id="log"><h2>Entries</h2><article><span class="date">24 December 2026</span><h3>Board 3 routed</h3><ul>
+<li>Made the board 45 × 45 mm. It started at 52 mm.</li>
+<li>Swapped the separate charger, battery reading and 3.3 V regulator for one AXP2101. </li>
+<li>Redrew all four sheets as wired circuits and checked them against a connection list.</li>
+<li>Added USB-C back for charging and loading code, with the protection diodes the right way round. The board had space along the bottom edge.</li>
+<li>Routed the board in four layers. Altium finds no shorts, gaps or missing connections. See <a href="checks.html">checks</a>.</li>
+<li>Simulated USB plugging in and out. The first version could pull USB_5V down to about 2 V and keep retrying. R4 and C54 fix it, and both are on the board. See the <a href="simulation.html">simulation</a>.</li>
+<li>Making the parts list turned up three parts with old data behind them: F1, L2 and L3. They’re listed on the <a href="parts.html">parts page</a>.</li>
+<li>The touch reset pin on the requirements page was out of date. It’s PA1, pin 11.</li>
+<li>Next: buy the screen, check it against J7, and tidy the silkscreen.</li></ul></article>
+
+<article><span class="date">23 December 2026</span><h3>Board 3 started</h3><ul>
+<li>Cloned the board 2 project to <code>hardware/pcb/altium-board3</code>. It opens in Altium. The design is still the same as board 2.</li>
+<li>Removed the clone’s link to the old Altium 365 project, and left out the old parts list documents.</li>
+<li>Found why the capacitor order went wrong: values were typed over one library part, so its part number never changed.</li>
+<li>Added Q1 to the fix list. The parts checklist had it, but this log had missed it.</li>
+<li>Board 3 should be closer to a cube. The old case was about 34 × 50 × 20 mm. The proposal is a 52 mm cube with a 47.7 mm square board.</li>
+<li>There are two sound parts: a speaker and a buzzer. Board 2 only had a circuit for the buzzer, so the plan now adds an amplifier for the speaker. The buzzer was thought to be a piezo, but the case photo looks magnetic, so it needs a resistance check.</li>
+<li>The battery is 30 × 40 mm, probably the 8 mm thick 803040.</li>
+<li>Wrote 33 <a href="requirements.html">requirements with tests</a>, as a draft.</li>
+<li>Proposed a bare 2.16 inch square AMOLED, MagSafe charging and a 60 mm cube. The screen needs a bigger microcontroller and its own 3.7 V to 4.5 V supply.</li>
+<li>Settled the main choices: position picks the mode, wireless charging only, coil on the back, a jumper instead of the slider, no temperature sensor, rounded edges and a bigger battery.</li>
+<li>Proposed a 2000 mAh 103450 battery and a LIS2DW12 accelerometer. The back edge is rounded less, 3 mm, so the magnet ring still fits.</li>
+<li>Read the design reviews from an earlier team power board and turned them into <a href="requirements.html#lessons">12 checks</a> for this one. No build or test results were found for that board.</li>
+<li>Rewrote the <a href="wiring.html">board 3 plan</a> with a full pin map for the STM32U575. The touch chip and vibration chip share an address, so touch gets its own bus. Charging LEDs removed, because the screen shows it.</li>
+<li>Next: draw the microcontroller sheet.</li></ul></article>
+<article><span class="date">23 December 2026</span><h3>Desk review of the second board</h3>
+<p>Went through the schematics, copper layers, parts list and order, and wrote the <a href="board-2/review.html">board review</a>. Then read the saved Altium board again separately to check it.</p>
+<ul>
+<li>The second reading matched on 78 parts, 271 pads and 59 nets, and showed the same wiring faults listed above.</li>
+<li>The copper matches the saved design. The problems are in the circuit, not the routing.</li>
+<li>The microcontroller in the design and on the order is an STM32L432KCU3. The README and portfolio said STM32L476, now corrected.</li>
+<li>The factory record says a 1.6 mm board. The layer stack saved in Altium adds up to about 0.6 mm, so any USB impedance worked out from it would be wrong.</li>
+</ul>
+<p>Not done: no fresh Altium rule check, no photos and no measurements. No design files were changed.</p></article>
+<article><span class="date">June 2026, filled in later from saved files and emails</span><h3>Second board finished and ordered</h3>
+<p>The outline was matched to the screen. The last saved layout is dated 10 June. JLCPCB queried the order because it said two layers and the files had four. The board, stencil and DigiKey parts were ordered. The production files were saved on 13 June.</p></article>
+<article><span class="date">April to May 2026, filled in later from saved files</span><h3>First board</h3>
+<p>The earliest saved Altium history is from 17 April and the first board layout is dated 19 May. It put the buttons down one side, which made it wider than the screen.</p></article>
+</section>
+
+<section id="next"><h2>Board 2: next session</h2><div class="note"><p><strong>Keep board 2 unpowered.</strong> No USB, battery or debugger until steps 1 to 3 are done. Its slider switch does not cut power to the charger.</p></div>
+<article><ol>
+<li><strong>Photograph the board.</strong> Both sides, square-on with USB at the top, plus close-ups of D1 to D3, the charger U5 and the microcontroller U1. Mark what is fitted in the <a href="board-2/assembly-check.csv">parts checklist</a>.</li>
+<li><strong>Test D1 with a multimeter.</strong> Everything unplugged, diode mode, red probe on the VBUS side of C18, black probe on its ground side. About 0.7 V or less suggests D1 is fitted backwards, or that there is another fault on VBUS. If so, stop there and don’t plug in USB. No reading, or one that climbs as C18 charges, is what you want.</li>
+<li><strong>Check the 0.1 µF capacitors.</strong> The order lists 100 pF parts, 1,000 times too small. Read the bag label or measure a loose one.</li>
+<li><strong>Read the marking on the charger, U5.</strong> The schematic calls for the 2CC version. The order was for the 1AA version.</li>
+<li><strong>Then try for 3.3 V.</strong> Follow the <a href="board-2/review.html#bench">bench plan</a>. The goal for the day is a steady 3.3 V rail and the debugger reading the chip’s ID. Leave the screen, motor and battery for later.</li>
+</ol></article>
+<article><h3>Open questions</h3><ul>
+<li>Was this board ever powered? The old README said no, but it’s remembered as “not quite working well”. If it was powered, how, and what happened?</li>
+<li>Which chips were left off, and was that because of the wrong parts or something else?</li>
+<li>Does the battery label say 803040, and does it have a protection circuit?</li>
+</ul></article></section>
+
+<section id="board3"><h2>Board 2: wiring faults</h2>
+<article><p>These are wiring faults in the saved design. Redoing the layout wouldn’t have fixed them. Board 3 changes all of these circuits.</p>
+<table>
+<tr><th>Part</th><th>Now</th><th>Change to</th></tr>
+<tr><td>USB protection<br>D1, D2, D3</td><td>Pad 1, the cathode, goes to ground</td><td>Cathode to the USB line, anode to ground</td></tr>
+<tr><td>Reset button<br>SW1</td><td>Sits between the debugger and the chip, so the debugger can’t reset it</td><td>Debugger, U1 pin 4 and C5 joined. SW1 from that net to ground</td></tr>
+<tr><td>Screen<br>J7</td><td>Clock and data on PB0 and PB1, which have no hardware SPI for those signals</td><td>Clock on PB3, data on PB5. Move reset and chip select to PB0 and PB1</td></tr>
+<tr><td>I²C bus<br>U2, U3</td><td>No pull-up resistors</td><td>4.7 kΩ from each line to 3.3 V as a starting value</td></tr>
+<tr><td>Battery reading<br>Q4</td><td>Drain goes to ground, so the battery never reaches the divider</td><td>Source to VBAT, drain to R13</td></tr>
+<tr><td>Screen backlight<br>Q1</td><td>Source and drain are swapped, so the backlight can’t fully turn off</td><td>Source to 3.3 V, drain to the backlight</td></tr>
+<tr><td>Buzzer<br>Q2, R8</td><td>Buzzer current runs through 100 kΩ, so it gets about 33 µA at most</td><td>Source straight to ground, R8 from gate to ground</td></tr>
+<tr><td>Power switch<br>SW6</td><td>Carries the whole load but is rated for 0.4 VA, about 80 mA at 5 V</td><td>Let the slider control the regulator’s enable pin</td></tr>
+</table></article>
+<article><h3>Can this board still be used?</h3>
+<p>Yes, as a test board, if the fitted parts check out. The screen can run slowly in software, the I²C pull-ups can be added with wire, and the debugger’s reset can connect at C5. Battery reading and the buzzer need rework, so leave them off.</p></article></section>
+
+<section id="blank"><h2>Blank entry</h2>
+<article><table class="blank">
+<tr><td>Date and goal</td><td></td></tr>
+<tr><td>Power source and current limit</td><td></td></tr>
+<tr><td>What I did</td><td></td></tr>
+<tr><td>Measurements, with test points</td><td></td></tr>
+<tr><td>What surprised me</td><td></td></tr>
+<tr><td>First thing to do next time</td><td></td></tr>
+</table></article></section>
+<footer>Board 2 part numbers and pins come from <code>john2.PcbDoc</code> and its exported schematic.</footer>
+</main></html>

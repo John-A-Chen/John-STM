@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desk Cube • Schematics</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#10161e;color:#d5dce4;font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:28px 20px 80px}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;padding-bottom:14px;margin-bottom:34px;border-bottom:1px solid #27313d}nav a{color:#9fadbd;text-decoration:none}nav a:hover{color:#f0f3f7}nav a[aria-current]{color:#f0f3f7;font-weight:600}
+h1,h2,h3{color:#f0f3f7;line-height:1.25}h1{font-size:30px;margin:0 0 14px}h2{font-size:22px;margin:44px 0 10px}h3{font-size:17px;margin:30px 0 6px}
+p{margin:0 0 12px;max-width:72ch}ul,ol{margin:0 0 12px;padding-left:22px;max-width:72ch}li{margin:5px 0}a{color:#6cb6ff}strong{color:#f0f3f7}code{font-size:.92em}
+.scroll,.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-bottom:12px}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid #27313d}
+th{font-weight:600;color:#f0f3f7}tr:first-child>th:not(:only-child):not([scope=row]),thead th{color:#9fadbd}
+figure{margin:18px 0 26px}figure img,figure svg{display:block;width:100%;height:auto;border-radius:6px}figcaption{font-size:14px;color:#9fadbd;margin-top:8px}
+.note{border-left:3px solid #f0b35c;padding:2px 0 2px 16px;margin:18px 0}.note p{margin:4px 0}
+.panel{background:#f0f4f9;color:#172e48;border-radius:6px;padding:14px}.wait{color:#f0b35c}.date{display:block;color:#9fadbd;font-size:15px;margin-top:34px}.date+h3{margin-top:0}
+.src{white-space:nowrap;font-size:13px;border-radius:4px;padding:2px 7px;background:#1d3246;color:#a9d0f5}.src.p{background:#3a2c17;color:#f3c98c}.src.b{background:#1b3529;color:#a5dcbd}
+.blank td:last-child{width:62%;height:42px}.req table,.wide table{min-width:680px}.req td:first-child{white-space:nowrap}
+footer{margin-top:48px;font-size:14px;color:#9fadbd}
+@media print{@page{size:A4;margin:14mm}:root{color-scheme:light}body{background:#fff;color:#1b2530;font-size:10pt}nav{display:none}main{max-width:none;padding:0}h1,h2,h3,strong,th,tr:first-child>th:not(:only-child):not([scope=row]),thead th{color:#0d2238}a{color:#1b4f86;text-decoration:none}th,td{border-color:#c9d3dd;padding:5px 8px 5px 0}figcaption,footer,.date{color:#4c5a68}h2,h3{break-after:avoid}figure,tr{break-inside:avoid}.src,.src.p,.src.b{background:#eef2f6;color:#1b2530}.scroll,.wide{overflow:visible}.req table,.wide table{min-width:0}}
+</style>
+<main><nav aria-label="Documents"><a href="index.html">Overview</a><a href="schematics.html" aria-current="page">Schematics</a><a href="wiring.html">Wiring</a><a href="parts.html">Parts</a><a href="checks.html">Checks</a><a href="simulation.html">Simulation</a><a href="bring-up.html">First power-up</a><a href="requirements.html">Requirements</a><a href="log.html">Log</a></nav>
+<h1>Schematics</h1><p>Drawn from the connection list the Altium sheets were checked against. Yellow boxes carry on to another sheet. DNF means leave the part off. Select a sheet to open it full size.</p><h2>Microcontroller and USB-C</h2><figure><a href="images/schematic-mcu.svg"><img src="images/schematic-mcu.svg" alt="Microcontroller and USB-C schematic"></a><figcaption><code>MCU U575.SchDoc</code></figcaption></figure><h2>Power</h2><figure><a href="images/schematic-power.svg"><img src="images/schematic-power.svg" alt="Power schematic"></a><figcaption><code>Power B3.SchDoc</code></figcaption></figure><h2>Screen</h2><figure><a href="images/schematic-screen.svg"><img src="images/schematic-screen.svg" alt="Screen schematic"></a><figcaption><code>Screen B3.SchDoc</code></figcaption></figure><h2>Motion, sound, vibration and buttons</h2><figure><a href="images/schematic-peripherals.svg"><img src="images/schematic-peripherals.svg" alt="Motion, sound, vibration and buttons schematic"></a><figcaption><code>Peripherals B3.SchDoc</code></figcaption></figure>
+</main></html>
