@@ -1,0 +1,54 @@
+* Board 3 models for the USB / dock switchover
+* Q1 and Q3. Fitted by hand to the published SSM3J328R figures, not Toshiba's own model.
+* Model against published: Qg 11.3 nC (12.8 typ), Ciss 840 pF, Crss 101 pF (99), Coss 113 pF (118),
+* Ron 26 mohm at -4.5 V (29.8 max), 66 mohm at -1.5 V (88.4 max), Vth -0.50 V (-0.3 to -1.0)
+.model SSM3J328R VDMOS(pchan Rg=5 Rd=10m Rs=8m Vto=-0.75 Kp=32 lambda=0.02 Cgdmax=1.3n Cgdmin=40p a=0.8 Cgs=741p Cjo=40p Is=30p Rb=20m ksubthres=0.1 mfg=fitted Vds=-20 Ron=27m Qg=12.8n)
+
+* U9, only the part that swaps between the dock and USB. Written from the BQ51013B datasheet:
+*   AD counts as present above 3.6 V and as gone below 3.2 V (Vh is half the 400 mV hysteresis)
+*   tdly: USB seen to dock off, about 45 ms in Figure 7-15
+*   tgap: dock off to USB on, about 290 us in Figure 7-15
+*   AD_EN off: 260 ohm up to the higher of OUT and AD.  On: held 4.5 V below AD
+*   tdip: how long a dip on AD is ignored. Not in the datasheet, so it is swept
+*   Rpd (how hard AD_EN pulls down) is not in the datasheet, so it is swept
+.subckt BQ51013B_SWAP RECT OUT AD ADEN GND params: tdly=2m tgap=290u Rpd=1k tping=5m tdip=1u
+A1 AD GND GND GND GND GND d0 GND SCHMITT Vt=3.4 Vh=0.2 Vhigh=1 Vlow=0 tau=100n
+B0 tl 0 V=idt(1k,0,V(d0)>0.5)
+Bd det 0 V=if(V(d0)>0.5,1,if(V(tl)<tdip*1k,1,0))
+B1 tmr 0 V=idt(1k,0,V(det)<0.5)
+B2 toff 0 V=idt(1k,0,V(det)>0.5)
+B6 used 0 V=idt(1k*V(us))
+B3 on1 0 V=if(V(det)>0.5, if(V(tmr)<tdly*1k,1,0), if(V(toff)>tping*1k | V(used)<1m,1,0))
+R3 on1 on 1k
+C3 on 0 1n
+B4 us1 0 V=if(V(tmr)>(tdly+tgap)*1k,1,0)
+R4 us1 us 1k
+C4 us 0 1n
+Bp RECT OUT I=V(on)*limit(20*(5-V(OUT,GND)),0,1.2)*limit(V(RECT,OUT)/0.1,0,1)
+Db OUT RECT dbody
+Bg ADEN GND I=V(us)*(V(ADEN,GND)-max(V(AD,GND)-4.5,0))/Rpd+(1-V(us))*(V(ADEN,GND)-max(V(OUT,GND),V(AD,GND)))/260
+Ra AD GND 83k
+Rg ADEN GND 100Meg
+.model dbody D(Is=1n N=1 Rs=50m)
+.ends
+
+* U5 input side and battery path, simplified. Input limit 4.36 V, 88 % efficient.
+*   tq (time to accept VBUS) and the VBUS leakage are assumptions
+.subckt AXP2101_IN VBUS VMID VSYS BAT GND params: Ichg=0.3 Vdpm=4.36 tq=5m Iq=100u tstart=0
+A1 VBUS GND GND GND GND GND ok GND SCHMITT Vt=3.8 Vh=0.1 Vhigh=1 Vlow=0 tau=1u
+B1 tmr 0 V=idt(1k,0,V(ok)<0.5)
+B5 lost 0 V=idt(if(V(ok)<0.5,1k,0))
+B2 g1 0 V=if(V(tmr)>tq*1k | (tstart>0.5 & V(lost)<0.5),1,0)
+R2 g1 g 1k
+C2 g 0 10n
+Db VBUS VMID dbody
+Bs VBUS VMID I=V(g)*V(VBUS,VMID)/0.1
+Bf f 0 V=V(g)*limit((V(VMID,GND)-Vdpm)/0.1,0,1)
+Bo GND VSYS I=V(f)*limit(10*(4.2-V(VSYS,GND)),0,2)
+Bi VMID GND I=V(f)*(limit(10*(4.2-V(VSYS,GND)),0,2)*V(VSYS,GND)+Ichg*3.8)/(0.88*max(V(VMID,GND),1))
+Bb BAT VSYS I=limit(V(BAT,VSYS)/0.06,0,4)
+Rs VSYS GND 10Meg
+Bc GND BAT I=V(f)*Ichg
+Bq VBUS GND I=Iq*limit(V(VBUS,GND),0,1)
+.model dbody D(Is=1n N=1 Rs=50m)
+.ends
