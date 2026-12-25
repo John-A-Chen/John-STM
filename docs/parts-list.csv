@@ -54,7 +54,7 @@ R39,1,0 Ω link,,0603,No,Only if the seller says screen pin 6 needs 3.3 V fed in
 SW1,1,Reset button,B3U-1000P,,Yes,
 SW2,1,Boot button,B3U-1000P,,Yes,
 SW3 SW4 SW5,3,Top button,EVQ-P46B3M,,Yes,
-TP5 TP7 TP10 TP11 TP12 TP13 TP14,7,"Test pad, bare copper",,,Yes,
+TP10 TP11 TP12 TP13 TP14,5,"Test pad, bare copper",,,Yes,
 U1,1,Microcontroller,STM32U575CIT6,LQFP-48,Yes,
 U2,1,Vibration driver,DRV2605LTDGSRQ1,VSSOP-10,Yes,
 U4,1,Motion sensor,LIS2DW12TR,LGA-12,Yes,

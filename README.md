@@ -17,7 +17,7 @@ A battery-powered desk clock, timer and toy in a 60 mm cube. Turn it over to cha
 - Charges on a MagSafe dock or over USB-C, which also loads code
 - 2000 mAh battery, with an AXP2101 for charging, battery level and 3.3 V
 - Motion sensor, speaker, buzzer, vibration motor and three buttons
-- 45 × 45 mm, four layers, 131 parts
+- 45 × 45 mm, four layers, 129 parts
 
 | Schematics | |
 | --- | --- |
@@ -66,4 +66,4 @@ Edit the files in the Altium and `solidworks/` folders. Everything in an `export
 - Power it up one circuit at a time, then write the firmware.
 - Design the new case.
 
-The board 3 layout, sheets and checks were scripted in Altium. The scripts are in `hardware/pcb/altium-board3/scripts/`.
+Board 3 was routed partly by hand. Scripts drew the sheets, finished the routing and placed the labels. They’re in `hardware/pcb/altium-board3/scripts/`.

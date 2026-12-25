@@ -19,7 +19,15 @@ footer{margin-top:48px;font-size:14px;color:#9fadbd}
 @media print{@page{size:A4;margin:14mm}:root{color-scheme:light}body{background:#fff;color:#1b2530;font-size:10pt}nav{display:none}main{max-width:none;padding:0}h1,h2,h3,strong,th,tr:first-child>th:not(:only-child):not([scope=row]),thead th{color:#0d2238}a{color:#1b4f86;text-decoration:none}th,td{border-color:#c9d3dd;padding:5px 8px 5px 0}figcaption,footer,.date{color:#4c5a68}h2,h3{break-after:avoid}figure,tr{break-inside:avoid}.src,.src.p,.src.b{background:#eef2f6;color:#1b2530}.scroll,.wide{overflow:visible}.req table,.wide table{min-width:0}}
 </style>
 <main><nav aria-label="Documents"><a href="index.html">Overview</a><a href="schematics.html">Schematics</a><a href="wiring.html">Wiring</a><a href="parts.html">Parts</a><a href="checks.html">Checks</a><a href="simulation.html">Simulation</a><a href="bring-up.html">First power-up</a><a href="requirements.html">Requirements</a><a href="log.html" aria-current="page">Log</a></nav>
-<h1>Engineering log</h1><p>What was done, what was found and what comes next. Newest first.</p><section id="log"><h2>Entries</h2><article><span class="date">24 December 2026</span><h3>Board 3 routed</h3><ul>
+<h1>Engineering log</h1><p>What was done, what was found and what comes next. Newest first.</p><section id="log"><h2>Entries</h2><article><span class="date">25 December 2026</span><h3>Board 3 rerouted</h3><ul>
+<li>Rerouted the board by hand and finished the last connections. It now has 244 vias, down from 321, and 1048 traces.</li>
+<li>Swapped the VBUS and GND bench points, so the 5 V trace no longer runs around the ground one.</li>
+<li>Moved L3, R18 and C52 beside U5, and C27 and C28 beside U10. The first hand routing left 30 mm of trace switching between U5 and L3. It’s now 6.6 mm.</li>
+<li>Took off two test pads, TP5 and TP7. The screen supply is now measured at C27.</li>
+<li>Ran every <a href="checks.html">check</a> again and placed the labels again. Rule check items fell from 324 to 294.</li>
+<li>Corrected the checks page. It said most solder mask strips were 0.13 to 0.15 mm, but over half were under 0.1 mm.</li>
+<li>Next: buy the screen and check it against J7.</li></ul></article>
+<article><span class="date">24 December 2026</span><h3>Board 3 routed</h3><ul>
 <li>Made the board 45 × 45 mm. It started at 52 mm.</li>
 <li>Swapped the separate charger, battery reading and 3.3 V regulator for one AXP2101. </li>
 <li>Redrew all four sheets as wired circuits and checked them against a connection list.</li>
@@ -28,8 +36,7 @@ footer{margin-top:48px;font-size:14px;color:#9fadbd}
 <li>Simulated USB plugging in and out. The first version could pull USB_5V down to about 2 V and keep retrying. R4 and C54 fix it, and both are on the board. See the <a href="simulation.html">simulation</a>.</li>
 <li>Making the parts list turned up three parts with old data behind them: F1, L2 and L3. They’re listed on the <a href="parts.html">parts page</a>.</li>
 <li>The touch reset pin on the requirements page was out of date. It’s PA1, pin 11.</li>
-<li>Moved all 131 part labels clear of the pads and made them 0.7 mm tall. Rule check items fell from 621 to 324.</li>
-<li>Next: buy the screen and check it against J7.</li></ul></article>
+<li>Moved all 131 part labels clear of the pads and made them 0.7 mm tall. Rule check items fell from 621 to 324.</li></ul></article>
 
 <article><span class="date">23 December 2026</span><h3>Board 3 started</h3><ul>
 <li>Cloned the board 2 project to <code>hardware/pcb/altium-board3</code>. It opens in Altium. The design is still the same as board 2.</li>
