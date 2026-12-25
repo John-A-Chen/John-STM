@@ -117,9 +117,7 @@ Begin
     A.LowLayer := eTopLayer;
     A.HighLayer := eBottomLayer;
     A.Net := N;
-    { solder mask over the via, so it can't wick solder or short under a part }
-    A.SetState_IsTenting_Top(True);
-    A.SetState_IsTenting_Bottom(True);
+    { the CoverVias rule from AddThermistorHoles puts solder mask over every via }
     Board.AddPCBObject(A);
     PCBServer.SendMessageToRobots(Board.I_ObjectAddress, c_Broadcast, PCBM_BoardRegisteration, A.I_ObjectAddress);
 End;
@@ -1178,6 +1176,10 @@ Begin
     K(N, 13.0000, 14.8000, 13.0000, 13.9500, 0.200, eBottomLayer);
     V(N, 13.5000, 20.6000, 0.50, 0.30);
     V(N, 13.0000, 13.9500, 0.50, 0.30);
+    { up from the battery thermistor's hole }
+    K(N, 12.0000, 3.1500, 12.0000, 11.7500, 0.250, eBottomLayer);
+    K(N, 12.0000, 11.7500, 11.4000, 12.3500, 0.250, eBottomLayer);
+    V(N, 11.4000, 12.3500, 0.50, 0.30);
     N := FNetOf('TP_INT');
     K(N, 27.2756, 24.3188, 27.3227, 24.3659, 0.254, eTopLayer);
     K(N, 27.2756, 23.8484, 27.2756, 24.3188, 0.254, eTopLayer);
@@ -1635,7 +1637,7 @@ Begin
     Lines7;
     Lines8;
     Lines9;
-    FNote('traces 1048, vias 244');
+    FNote('traces 1050, vias 245');
     GroundAreas;
     PCBServer.PostProcess;
     Board.ViewManager_FullUpdate;

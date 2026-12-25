@@ -44,6 +44,7 @@ Thumbs.db
 # Every part is saved inside the sheets and board, so the project opens without them.
 /hardware/pcb/altium-board3/libraries/*
 !/hardware/pcb/altium-board3/libraries/AXP2101.PcbLib
+!/hardware/pcb/altium-board3/libraries/Thermistor.PcbLib
 
 # Script run logs and simulator output
 /hardware/pcb/altium-board3/scripts/*.log

@@ -40,7 +40,7 @@ R5 R9 R10 R36 R37,5,10 kΩ,,0603,Yes,
 R7 R38,2,1 kΩ,,0603,Yes,
 R18,1,0 Ω link,,0603,Yes,
 R19,1,0 Ω link,,0603,No,"Only for the linear U5, instead of R18"
-R20,1,10k NTC thermistor,NCU18XH103F6SRB,0603,Yes,
+R20,1,10k thermistor on leads,MF52B 103F3435-100,"Two holes, 2 mm apart",Yes,Solder the leads to the two holes and tape the bead to the battery
 R22,1,470 Ω,,0603,Yes,
 R23,1,0 Ω link,,0603,Yes,Fit after 3V3_PMU measures 3.3 V
 R24 R25 R28 R29,4,4.7 kΩ,,0603,Yes,
