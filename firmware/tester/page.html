@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk cube UI tester</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: dark; --bg: #0b0b0c; --panel: #141416; --line: #2a2a2e; --text: #f4efe2; --muted: #a39c90; --coral: #eb6640; --bad: #ff7a70; --warn: #f0b75a; --good: #6fcf97; --shell: #dfdcd0; --mono: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; min-height: 720px; display: grid; grid-template: auto minmax(0, 1fr) / 640px minmax(0, 1fr); background: var(--bg); color: var(--text); font: 500 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); cursor: pointer; }
+button:hover { border-color: #66625b; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--coral); outline-offset: 1px; }
+button[aria-pressed="true"] { border-color: var(--coral); background: #35201a; }
+button.main { border-color: var(--coral); background: var(--coral); color: #190b06; font-weight: 700; }
+button:disabled { opacity: .45; cursor: default; }
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+h1 { margin: 0; font-size: 18px; font-weight: 700; }
+#status { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+#status::before { content: ""; width: 10px; height: 10px; background: var(--muted); }
+#status.good::before { background: var(--good); } #status.bad::before { background: var(--bad); } #status.busy::before { background: var(--warn); }
+header .end { margin-left: auto; display: flex; gap: 8px; }
+
+/* The cube */
+#left { display: flex; flex-direction: column; gap: 12px; padding: 12px 20px; border-right: 1px solid var(--line); overflow-y: auto; }
+#stage { display: grid; place-items: center; height: 474px; flex: none; }
+#cube { position: relative; width: 420px; height: 420px; transition: transform .35s ease; }
+#cube.shake { animation: shake .09s linear 3; }
+@keyframes shake { 25% { translate: -3px 0; } 75% { translate: 3px 0; } }
+#shell { position: absolute; inset: 0; background: var(--shell); clip-path: polygon(0 24px, 8px 24px, 8px 8px, 24px 8px, 24px 0, calc(100% - 24px) 0, calc(100% - 24px) 8px, calc(100% - 8px) 8px, calc(100% - 8px) 24px, 100% 24px, 100% calc(100% - 24px), calc(100% - 8px) calc(100% - 24px), calc(100% - 8px) calc(100% - 8px), calc(100% - 24px) calc(100% - 8px), calc(100% - 24px) 100%, 24px 100%, 24px calc(100% - 8px), 8px calc(100% - 8px), 8px calc(100% - 24px), 0 calc(100% - 24px)); }
+#glass { position: absolute; inset: 36px; border-radius: 48px; background: #000; overflow: hidden; }
+#screen { position: absolute; left: 14px; top: 14px; width: 320px; height: 320px; touch-action: none; cursor: pointer; }
+#screen.looking { cursor: crosshair; }
+#mark { position: absolute; border: 2px solid var(--coral); pointer-events: none; display: none; }
+.key { position: absolute; top: -26px; width: 116px; min-height: 24px; height: 24px; padding: 0; border: 0; border-radius: 3px 3px 0 0; background: var(--coral); color: #190b06; font-size: 13px; font-weight: 700; touch-action: none; }
+.key:active, .key.down { translate: 0 5px; }
+.key span { display: inline-grid; place-items: center; min-width: 16px; transition: rotate .35s ease; }
+#ka { left: 32px; } #kb { left: 152px; } #kp { left: 272px; }
+#cube.off #screen { visibility: hidden; }
+
+.row { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 12px; }
+.row > span:first-child { color: var(--muted); }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.seg button { padding: 0 4px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) 3em auto; gap: 12px; align-items: center; }
+input[type=range] { width: 100%; accent-color: var(--coral); }
+output { font-variant-numeric: tabular-nums; }
+#read { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 0; border: 1px solid var(--line); background: var(--line); }
+#read div { padding: 8px 10px; background: var(--panel); }
+#read dt { color: var(--muted); font-size: 13px; } #read dd { margin: 0; font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; }
+#found { min-height: 22px; margin: 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; } #found b { color: var(--text); }
+
+/* The code */
+#right { display: grid; grid-template-rows: auto minmax(0, 1fr) 210px; min-width: 0; }
+.bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.bar select { min-height: 38px; min-width: 190px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
+#saved { color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar .end { margin-left: auto; display: flex; gap: 8px; }
+#edit { position: relative; display: grid; grid-template-columns: 58px minmax(0, 1fr); min-height: 0; background: #0f0f10; }
+#lines { margin: 0; padding: 12px 10px 40px 0; overflow: hidden; border-right: 1px solid var(--line); color: #6d685f; text-align: right; font: 400 14px/21px var(--mono); white-space: pre; user-select: none; }
+#lines i { font-style: normal; color: #190b06; background: var(--bad); padding: 0 4px; margin-right: -4px; } #lines i.warning { background: var(--warn); }
+#code { width: 100%; height: 100%; padding: 12px 14px 40px; border: 0; outline-offset: -2px !important; background: none; resize: none; white-space: pre; overflow: auto; tab-size: 4; font: 400 14px/21px var(--mono); }
+#drop { position: absolute; inset: 0; display: none; place-items: center; border: 2px dashed var(--coral); background: #0b0b0ce6; font-size: 20px; font-weight: 650; pointer-events: none; }
+body.dropping #drop { display: grid; }
+#log { margin: 0; padding: 10px 16px; border-top: 1px solid var(--line); overflow-y: auto; list-style: none; font: 400 13px/20px var(--mono); }
+#log li { overflow-wrap: anywhere; } #log .error, #log .bad { color: var(--bad); } #log .warning { color: var(--warn); } #log .good { color: var(--good); } #log .quiet { color: var(--muted); }
+#log button { min-height: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+
+dialog { width: min(640px, 92vw); padding: 24px 28px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); } dialog::backdrop { background: #000a; }
+dialog h2 { margin: 0 0 10px; font-size: 20px; } dialog h3 { margin: 18px 0 4px; font-size: 15px; } dialog p, dialog li { margin: 6px 0; } dialog ol, dialog ul { padding-left: 20px; } dialog code { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; } dialog form { margin-top: 18px; }
+dialog a { color: var(--coral); }
+@media (max-width: 1100px) { body { height: auto; grid-template: auto auto 760px / minmax(0, 1fr); } #left { border-right: 0; border-bottom: 1px solid var(--line); } }
+@media (max-width: 620px) { header { flex-wrap: wrap; } #stage { height: 380px; } #cube { zoom: .74; } #read { grid-template-columns: 1fr 1fr; } .row { grid-template-columns: 1fr; gap: 4px; } .bar { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) { #cube, .key span { transition: none; } #cube.shake { animation: none; } }
+</style>
+<header>
+  <h1>Desk cube UI tester</h1><div id="status" role="status">Starting</div>
+  <div class="end"><button id="help">How to use it</button><button id="restart">Restart cube</button><button class="main" id="build">Build and run</button></div>
+</header>
+<section id="left" aria-label="Cube">
+  <div id="stage"><div id="cube">
+    <button class="key" id="ka" title="Button A. Hold it down with the mouse, or press A"><span>A</span></button>
+    <button class="key" id="kb" title="Button B, or press B"><span>B</span></button>
+    <button class="key" id="kp" title="Power button, or press P"><span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" role="img" aria-label="Power"><path d="M8 1.6v6M4.3 4a5.4 5.4 0 1 0 7.4 0"/></svg></span></button>
+    <div id="shell"></div>
+    <div id="glass"><canvas id="screen" width="480" height="480" aria-label="The cube's screen. Click it to touch it"></canvas><div id="mark"></div></div>
+  </div></div>
+  <div class="row"><span>Position</span><div class="seg" id="faces"><button>Upright</button><button>Left side</button><button>Right side</button><button>On its back</button><button>Face down</button></div></div>
+  <div class="row"><span>Battery</span><div class="pair"><input type="range" id="battery" min="0" max="100" aria-label="Battery percent"><output id="percent"></output><button id="dock">On the charger</button></div></div>
+  <div class="row"><span>Parts fitted</span><div class="seg" id="parts"></div></div>
+  <div class="row"><span>Time runs</span><div class="seg" id="speeds"><button data-n="1">Normal</button><button data-n="10">10 × faster</button><button data-n="60">60 × faster</button></div></div>
+  <dl id="read"><div><dt>Brightness</dt><dd id="r-bright">–</dd></div><div><dt>Screen memory</dt><dd id="r-mem">–</dd></div><div><dt>Drawn per second</dt><dd id="r-fps">–</dd></div><div><dt>Buzzer, vibration</dt><dd id="r-buzz">–</dd></div></dl>
+  <div class="row" style="grid-template-columns:minmax(0,1fr) auto auto"><p id="found">Turn on Inspect and point at the screen to see what each thing is.</p><button id="inspect" aria-pressed="false">Inspect</button><button id="picture">Save picture</button></div>
+</section>
+<section id="right" aria-label="Code">
+  <div class="bar"><select id="files" aria-label="File"></select><span id="saved"></span><div class="end"><button id="reset">Start again</button><button id="remove" hidden>Remove file</button><button id="download">Download file</button><button id="add">Add files</button><input type="file" id="pick" accept=".c,.h" multiple hidden></div></div>
+  <div id="edit"><pre id="lines" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Code"></textarea><div id="drop">Drop .c and .h files here</div></div>
+  <ul id="log" aria-label="Messages"></ul>
+</section>
+<dialog id="about"><h2>How to use it</h2>
+  <p>This runs the cube’s real screen code on your computer. If something looks wrong here, it’s wrong on the cube too.</p>
+  <ol><li>Pick a file and change it, or drop in your own <code>.c</code> and <code>.h</code> files. A file with the same name replaces the one that’s there.</li><li>Press <b>Build and run</b>, or Ctrl+Enter.</li><li>Click the screen to touch it. Turn the cube, press its buttons and drain its battery.</li></ol>
+  <h3>Add a new screen</h3>
+  <p>Copy <code>picture.c</code>, the shortest one. Give your function its own name, then add it to the list in <code>ui.h</code> and to <code>ui_init</code> in <code>ui.c</code>.</p>
+  <h3>Use your own editor</h3>
+  <p>The files are in <code id="folder"></code>. It builds again each time you save one.</p>
+  <h3>What to watch</h3>
+  <ul><li><b>Screen memory</b> has to stay well under 96 KB, which is all the cube has. A PC uses a little more than the cube for the same screen.</li><li>The cube is much slower than your computer, so a smooth picture here doesn’t prove it’s smooth on the cube.</li></ul>
+  <h3>Keys</h3><p>A, B and P press the buttons. The arrow keys turn the cube. Click outside the code first.</p>
+  <form method="dialog"><button class="main">Close</button></form></dialog>
+<script>
+const info = /*INFO*/null, $ = id => document.getElementById(id);
+const get = path => fetch(path, { headers: { "X-Cube": info.key } });
+const post = async (path, data = {}) => {
+  const r = await fetch(path, { method: "POST", headers: { "X-Cube": info.key }, body: JSON.stringify(data) }), out = await r.json();
+  if (!r.ok) { say(out.error, "bad"); throw new Error(out.error); }
+  return out;
+};
+let face = 0, dock = false, speed = 1, missing = new Set(), looking = false, files = [], current = "", problems = [], state = {}, building = false;
+
+/* ---- The screen ---- */
+const canvas = $("screen"), pen = canvas.getContext("2d"), picture = pen.createImageData(480, 480), dots = new Uint32Array(picture.data.buffer);
+const five = Array.from({ length: 32 }, (_, i) => (i << 3) | (i >> 2)), six = Array.from({ length: 64 }, (_, i) => (i << 2) | (i >> 4));
+async function pictures() {
+  let n = -1;
+  for (;;) {
+    try {
+      const r = await get("/frame?n=" + n), data = new Uint16Array(await r.arrayBuffer());
+      if (!r.ok) throw 0;
+      n = +r.headers.get("X-Number");
+      if (data.length !== 230400) continue;
+      for (let i = 0; i < data.length; i++) { const p = data[i]; dots[i] = 0xff000000 | five[p & 31] << 16 | six[p >> 5 & 63] << 8 | five[p >> 11]; }
+      pen.putImageData(picture, 0, 0);
+    } catch { status("The tester has stopped. Start it again, then reload this page.", "bad"); await new Promise(r => setTimeout(r, 2000)); }
+  }
+}
+
+/* ---- Things you do to the cube ---- */
+let waiting = [], sending = false;
+async function send(...lines) {
+  for (const line of lines) {        // only the newest finger position matters
+    if (line.startsWith("touch") && waiting.at(-1)?.startsWith("touch")) waiting.pop();
+    waiting.push(line);
+  }
+  if (sending) return;
+  sending = true;
+  while (waiting.length) { const now = waiting; waiting = []; try { await post("/input", { lines: now }); } catch {} }
+  sending = false;
+}
+const turns = [0, -90, 90, 0, 0];
+let angle = 0;
+function show() {
+  $("cube").style.transform = `rotate(${turns[face]}deg)`;
+  document.querySelectorAll(".key span").forEach(s => s.style.rotate = -turns[face] + "deg");
+  press($("faces").children, i => i === face);
+  press($("speeds").children, (i, b) => +b.dataset.n === speed);
+  press($("parts").children, (i, b) => !missing.has(b.dataset.part));
+  $("dock").setAttribute("aria-pressed", dock);
+}
+const press = (buttons, test) => [...buttons].forEach((b, i) => b.setAttribute("aria-pressed", !!test(i, b)));
+function turn(to) { face = to; $("mark").style.display = "none"; send("face " + to); show(); }
+[...$("faces").children].forEach((b, i) => b.onclick = () => turn(i));
+[...$("speeds").children].forEach(b => b.onclick = () => { speed = +b.dataset.n; send("speed " + speed); show(); });
+$("battery").oninput = e => { $("percent").value = e.target.value + "%"; send("battery " + e.target.value); };
+$("dock").onclick = () => { dock = !dock; send("dock " + +dock); show(); };
+for (const part of info.parts) {
+  const b = document.createElement("button");
+  b.textContent = part[0].toUpperCase() + part.slice(1); b.dataset.part = part; b.title = "Leave this part off the board. The cube restarts";
+  b.onclick = () => { missing.has(part) ? missing.delete(part) : missing.add(part); show(); restart(); };
+  $("parts").append(b);
+}
+const restart = () => post("/restart", { missing: [...missing] });
+$("restart").onclick = restart;
+for (const [id, name] of [["ka", "a"], ["kb", "b"]]) {
+  $(id).onpointerdown = e => { $(id).setPointerCapture(e.pointerId); send(name + " 1"); };
+  $(id).onpointerup = $(id).onpointercancel = () => send(name + " 0");
+  $(id).onkeydown = e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) send(name + " 1"); };
+  $(id).onkeyup = e => { if (e.key === " " || e.key === "Enter") send(name + " 0"); };
+}
+$("kp").onclick = () => send("power");
+const typing = e => e.target.matches("textarea, input, select") || e.ctrlKey || e.metaKey || e.altKey || $("about").open;
+addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); return build(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); return save(); }
+  if (typing(e) || e.repeat) return;
+  const k = e.key.toLowerCase();
+  if (k === "a" || k === "b") { send(k + " 1"); $("k" + k).classList.add("down"); }
+  else if (k === "p") send("power");
+  else { const to = { arrowup: 0, arrowleft: 1, arrowright: 2, arrowdown: 4 }[k]; if (to === undefined) return; e.preventDefault(); turn(to); }
+});
+addEventListener("keyup", e => { const k = e.key.toLowerCase(); if ((k === "a" || k === "b") && !typing(e)) { send(k + " 0"); $("k" + k).classList.remove("down"); } });
+
+/* Where the pointer is on the picture as you see it, then on the panel, which turns with the cube. */
+const seen = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height].map(v => Math.max(0, Math.min(479, Math.floor(v * 480)))); };
+const spot = e => { const [x, y] = seen(e); return face === 1 ? [479 - y, x] : face === 2 ? [y, 479 - x] : [x, y]; };
+canvas.onpointerdown = e => { if (looking) return; canvas.setPointerCapture(e.pointerId); send("touch " + spot(e).join(" ")); };
+canvas.onpointermove = e => { if (looking) send("look " + seen(e).join(" ")); else if (e.buttons) send("touch " + spot(e).join(" ")); };
+canvas.onpointerup = canvas.onpointercancel = () => { if (!looking) send("up"); };
+$("inspect").onclick = () => { looking = !looking; $("inspect").setAttribute("aria-pressed", looking); canvas.classList.toggle("looking", looking); if (!looking) $("mark").style.display = "none"; };
+function mark(o) {
+  const { x, y, w, h } = o, s = canvas.clientWidth / 480;
+  const [px, py, pw, ph] = face === 1 ? [480 - y - h, x, h, w] : face === 2 ? [y, 480 - x - w, h, w] : [x, y, w, h];
+  Object.assign($("mark").style, { display: "block", left: 14 + px * s + "px", top: 14 + py * s + "px", width: pw * s + "px", height: ph * s + "px" });
+  $("found").innerHTML = "";
+  const b = document.createElement("b"); b.textContent = o.kind.replace(/^lv_/, "");
+  $("found").append(b, ` at ${x}, ${y}, ${w} × ${h} pixels, ${(w / 12.37).toFixed(1)} × ${(h / 12.37).toFixed(1)} mm` + (o.text ? `, “${o.text}”` : ""));
+}
+$("picture").onclick = () => {
+  const c = document.createElement("canvas"), p = c.getContext("2d"); c.width = c.height = 480;
+  p.translate(240, 240); p.rotate(turns[face] * Math.PI / 180); p.drawImage(canvas, -240, -240);
+  const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = "cube screen.png"; a.click();
+};
+
+/* ---- Readings ---- */
+let sound, drawn = [], buzzes;
+function readings(s) {
+  const now = performance.now();
+  drawn.push([now, s.drawn]); while (drawn.length > 2 && now - drawn[0][0] > 1500) drawn.shift();
+  const [t0, d0] = drawn[0]; if (s.drawn < d0) drawn = [[now, s.drawn]];
+  $("r-fps").textContent = now - t0 > 300 ? Math.max(0, Math.round((s.drawn - d0) * 1000 / (now - t0))) : "–";
+  $("r-bright").textContent = s.on ? s.brightness + "%" : "Off";
+  $("r-mem").textContent = Math.round(s.memory / 1024) + " KB";
+  $("r-mem").style.color = s.memory > 90 * 1024 ? "var(--bad)" : "";
+  $("r-buzz").textContent = (s.buzzer ? "On" : "Off") + ", " + s.vibrations;
+  $("cube").classList.toggle("off", !s.on);
+  canvas.style.filter = `brightness(${.45 + s.brightness * .0055})`;
+  if (buzzes !== undefined && s.vibrations > buzzes) { $("cube").classList.remove("shake"); void $("cube").offsetWidth; $("cube").classList.add("shake"); }
+  buzzes = s.vibrations;
+  if (s.buzzer && !sound) {
+    try { const a = readings.audio ??= new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.type = "square"; o.frequency.value = 2700; g.gain.value = .03; o.connect(g).connect(a.destination); o.start(); sound = o; } catch {}
+  } else if (!s.buzzer && sound) { sound.stop(); sound = null; }
+}
+const status = (text, kind = "") => { $("status").textContent = text; $("status").className = kind; };
+function say(text, kind = "", go) {
+  const li = document.createElement("li"), log = $("log"), low = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+  li.className = kind;
+  if (go) { const b = document.createElement("button"); b.textContent = text; b.onclick = go; li.append(b); } else li.textContent = text;
+  log.append(li); while (log.children.length > 400) log.firstChild.remove();
+  if (low) log.scrollTop = log.scrollHeight;
+}
+
+/* ---- Files ---- */
+const file = () => files.find(f => f.name === current), changed = f => f.text !== null && f.now !== f.text;
+async function load() {
+  const old = files; files = await (await get("/files")).json();
+  for (const f of files) { const was = old.find(o => o.name === f.name); f.now = was && changed(was) ? was.now : f.text; }
+  if (!file()) current = files.find(f => f.name === "clock.c")?.name || files[0].name;
+  list(); open();
+}
+function list() {
+  $("files").replaceChildren(...[["ui", "Screens"], ["", "The rest of the program"], ["assets", "Fonts and pictures"]].map(([folder, label]) => {
+    const g = document.createElement("optgroup"); g.label = label;
+    g.append(...files.filter(f => f.folder === folder).map(f => new Option((changed(f) ? "● " : "") + f.name, f.name, false, f.name === current))); return g;
+  }));
+}
+function open(line) {
+  const f = file();
+  $("files").value = current; $("code").readOnly = f.text === null;
+  $("code").value = f.text === null ? `This file is ${Math.round(f.size / 1024)} KB of picture or font data.\nTo change it, add a new file with the same name.` : f.now;
+  $("remove").hidden = !f.added; note(); numbers();
+  if (line) {
+    const all = $("code").value.split("\n"), at = all.slice(0, line - 1).join("\n").length + (line > 1);
+    $("code").focus(); $("code").setSelectionRange(at, at + (all[line - 1] || "").length); $("code").scrollTop = (line - 8) * 21;
+  }
+}
+function numbers() {
+  const n = $("code").value.split("\n").length, bad = new Map(problems.filter(p => p.file === current).reverse().map(p => [p.line, p.kind]));
+  let out = ""; for (let i = 1; i <= n; i++) out += (bad.has(i) ? `<i class="${bad.get(i)}">${i}</i>` : i) + "\n";
+  $("lines").innerHTML = out; $("lines").scrollTop = $("code").scrollTop;
+}
+const note = () => { const f = file(); $("saved").textContent = changed(f) ? "Changed. Build to try it" : ""; };
+$("files").onchange = e => { current = e.target.value; open(); $("code").scrollTop = 0; };
+$("code").oninput = () => { const f = file(), was = changed(f); f.now = $("code").value; note(); numbers(); if (was !== changed(f)) list(); };
+$("code").onscroll = () => $("lines").scrollTop = $("code").scrollTop;
+$("code").onkeydown = e => {
+  if (e.key !== "Tab" || e.shiftKey || e.ctrlKey) return;      // Shift+Tab still leaves the box
+  e.preventDefault(); document.execCommand("insertText", false, "    ");
+};
+async function save() {
+  const list_ = files.filter(changed);
+  for (const f of list_) { const text = f.now; await post("/save", { name: f.name, text }); f.text = text; }
+  list(); note(); return list_.length;
+}
+async function build() { if (building) return; await save(); await post("/build"); }
+$("build").onclick = build;
+async function add(chosen) {
+  const good = [...chosen].filter(f => /\.[ch]$/i.test(f.name)); if (!good.length) return say("Only .c and .h files can be added.", "bad");
+  for (const f of good) { const { name } = await post("/save", { name: f.name, text: await f.text() }); const old = files.find(x => x.name === name); if (old) old.now = old.text; say("Added " + name, "good"); current = name; }
+  await load(); build();
+}
+$("add").onclick = () => $("pick").click(); $("pick").onchange = e => { add(e.target.files); e.target.value = ""; };
+let over = 0;
+addEventListener("dragenter", e => { e.preventDefault(); over++; document.body.classList.add("dropping"); });
+addEventListener("dragleave", () => { if (!--over) document.body.classList.remove("dropping"); });
+addEventListener("dragover", e => e.preventDefault());
+addEventListener("drop", e => { e.preventDefault(); over = 0; document.body.classList.remove("dropping"); add(e.dataTransfer.files); });
+$("download").onclick = () => { const f = file(); if (f.text === null) return say("That one is too big to show here. It's in the folder under How to use it.", "bad"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([f.now])); a.download = f.name; a.click(); };
+$("remove").onclick = async () => { await post("/remove", { name: current }); say(`Moved ${current} out of the test folder`, "quiet"); files = files.filter(f => f.name !== current); await load(); };
+$("reset").hidden = info.project;
+$("reset").onclick = async () => { if (!confirm("Go back to the project's own screens? Your changes are moved to a dated folder beside the test folder, not deleted.")) return; files = []; await post("/reset"); await load(); };
+$("help").onclick = () => $("about").showModal(); $("folder").textContent = info.folder;
+addEventListener("beforeunload", e => { if (files.some(changed)) e.preventDefault(); });
+
+/* ---- Messages from the tester ---- */
+const ears = new EventSource("/events?key=" + encodeURIComponent(info.key)), hear = (kind, fn) => ears.addEventListener(kind, e => fn(JSON.parse(e.data)));
+hear("state", readings);
+hear("look", o => looking && mark(o));
+hear("log", text => say(text, /error/i.test(text) ? "bad" : "quiet"));
+hear("build_line", text => say(text, "quiet"));
+hear("progress", ([n, of]) => building && status(of > 60 ? `Building, ${n} of ${of}. The first time takes a minute or two` : `Building, ${n} of ${of}`, "busy"));
+hear("problem", p => { problems.push(p); const known = () => files.some(f => f.name === p.file); say(`${p.file}, line ${p.line}: ${p.text.replace(/^C\d+: /, "")}`, p.kind, () => { if (known()) { current = p.file; open(p.line); } }); numbers(); });
+hear("build", b => {
+  building = b.state === "started"; $("build").disabled = building;
+  if (building) { problems = []; $("log").replaceChildren(); numbers(); return status("Building", "busy"); }
+  const n = problems.filter(p => p.kind === "error").length;
+  if (b.state === "done") { status("Running your code", "good"); say(`Built in ${b.seconds} seconds`, "good"); }
+  else { status(n ? `${n} error${n > 1 ? "s" : ""} to fix` : "The build didn't work", "bad"); if (b.why) say(b.why, n ? "quiet" : "bad"); }
+});
+hear("run", r => { if (r.stuck) { status("The code has stopped responding", "bad"); say("Nothing has happened for 4 seconds. Look for a loop that never ends, then build again.", "bad"); } else if (!r.running) { status("The code crashed", "bad"); say("It crashed. " + r.why, "bad"); } });
+hear("files", load);
+ears.onopen = async () => { const now = await (await get("/now")).json(); face = now.face; dock = !!now.dock; speed = now.speed; missing = new Set(now.missing); $("battery").value = now.battery; $("percent").value = now.battery + "%"; show(); };
+load(); pictures();
+</script>
+</html>

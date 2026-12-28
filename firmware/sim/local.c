@@ -4,6 +4,10 @@
 #include <string.h>
 #include <time.h>
 
+#ifndef _WIN32
+#define gmtime_s(result, time) gmtime_r(time, result)
+#endif
+
 static int64_t clock_offset;
 static uint8_t presses_seen;
 

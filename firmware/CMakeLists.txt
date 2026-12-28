@@ -1,5 +1,6 @@
-# One UI, two builds:
+# One UI, three builds:
 #   the simulator for Windows      build.ps1 sim
+#   the UI tester in a browser     tester/serve.py
 #   the program for the STM32U575  build.ps1 firmware
 cmake_minimum_required(VERSION 3.20)
 project(desk_cube C)
@@ -21,11 +22,24 @@ else()
     target_compile_options(lvgl PRIVATE /W0)
     add_compile_options(/utf-8)
   endif()
-  add_executable(cube_sim ${APP_SOURCES} sim/main.c sim/view.c sim/local.c sim/renode.c sim/assets/font_text.c sim/assets/font_title.c)
-  target_compile_definitions(cube_sim PRIVATE FIRMWARE_ROOT="${CMAKE_SOURCE_DIR}")
-  target_link_libraries(cube_sim PRIVATE lvgl user32 gdi32 ws2_32 winmm)
-  if(MSVC)
-    target_compile_options(cube_sim PRIVATE /W3)
-    target_link_options(cube_sim PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup)   # no console window
+  # The UI tester. tester/serve.py builds this one, with your own copy of the screens.
+  set(CUBE_APP ${CMAKE_SOURCE_DIR}/app CACHE PATH "Folder with the app.c, ui and assets to test")
+  file(GLOB TESTER_SOURCES CONFIGURE_DEPENDS ${CUBE_APP}/*.c ${CUBE_APP}/ui/*.c ${CUBE_APP}/assets/*.c)
+  add_executable(cube_web EXCLUDE_FROM_ALL ${TESTER_SOURCES} tester/web.c sim/local.c)
+  if(WIN32)
+    target_link_libraries(cube_web PRIVATE lvgl winmm)
+  else()
+    find_package(Threads REQUIRED)
+    target_link_libraries(cube_web PRIVATE lvgl m Threads::Threads)
+  endif()
+
+  if(WIN32)
+    add_executable(cube_sim ${APP_SOURCES} sim/main.c sim/view.c sim/local.c sim/renode.c sim/assets/font_text.c sim/assets/font_title.c)
+    target_compile_definitions(cube_sim PRIVATE FIRMWARE_ROOT="${CMAKE_SOURCE_DIR}")
+    target_link_libraries(cube_sim PRIVATE lvgl user32 gdi32 ws2_32 winmm)
+    if(MSVC)
+      target_compile_options(cube_sim PRIVATE /W3)
+      target_link_options(cube_sim PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup)   # no console window
+    endif()
   endif()
 endif()
