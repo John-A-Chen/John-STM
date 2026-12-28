@@ -84,23 +84,6 @@ GenerateClassCluster=0
 DocumentUniqueId=
 
 [Document3]
-DocumentPath=Desk Cube Board 3 Square.PcbDoc
-AnnotationEnabled=1
-AnnotateStartValue=1
-AnnotationIndexControlEnabled=0
-AnnotateSuffix=
-AnnotateScope=All
-AnnotateOrder=-1
-DoLibraryUpdate=1
-DoDatabaseUpdate=1
-ClassGenCCAutoEnabled=1
-ClassGenCCAutoRoomEnabled=0
-ClassGenNCAutoScope=None
-DItemRevisionGUID=
-GenerateClassCluster=0
-DocumentUniqueId=OCTAMAVL
-
-[Document4]
 DocumentPath=MCU U575.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -117,7 +100,7 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=NLOTDVUF
 
-[Document5]
+[Document4]
 DocumentPath=libraries\STM32U575CIT6.SchLib
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -134,7 +117,7 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=
 
-[Document6]
+[Document5]
 DocumentPath=libraries\STM32U575CIT6.PcbLib
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -151,7 +134,7 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=
 
-[Document7]
+[Document6]
 DocumentPath=libraries\Student_Schlib_41070.SchLib
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -168,7 +151,7 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=
 
-[Document8]
+[Document7]
 DocumentPath=libraries\Student_PcbLib_41070.PcbLib
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -185,7 +168,7 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=
 
-[Document9]
+[Document8]
 DocumentPath=Peripherals B3.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -202,7 +185,7 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=YZWMLBAF
 
-[Document10]
+[Document9]
 DocumentPath=Power B3.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -219,7 +202,7 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=OFQATVAL
 
-[Document11]
+[Document10]
 DocumentPath=Screen B3.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -236,7 +219,7 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=ZMAMUJMO
 
-[Document12]
+[Document11]
 DocumentPath=John.PcbDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -253,7 +236,7 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=XVRXPHPF
 
-[Document13]
+[Document12]
 DocumentPath=libraries\AXP2101.PcbLib
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -270,7 +253,7 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=PGCOEDQY
 
-[Document14]
+[Document13]
 DocumentPath=libraries\Test Point.PcbLib
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -287,7 +270,7 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=
 
-[Document15]
+[Document14]
 DocumentPath=libraries\Thermistor.PcbLib
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -303,6 +286,40 @@ ClassGenNCAutoScope=None
 DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=QLDCTUHB
+
+[Document15]
+DocumentPath=libraries\RV-3028-C7.PcbLib
+AnnotationEnabled=1
+AnnotateStartValue=1
+AnnotationIndexControlEnabled=0
+AnnotateSuffix=
+AnnotateScope=All
+AnnotateOrder=-1
+DoLibraryUpdate=1
+DoDatabaseUpdate=1
+ClassGenCCAutoEnabled=1
+ClassGenCCAutoRoomEnabled=0
+ClassGenNCAutoScope=None
+DItemRevisionGUID=
+GenerateClassCluster=0
+DocumentUniqueId=SFOMMDJY
+
+[Document16]
+DocumentPath=Desk Cube Board 3.BomDoc
+AnnotationEnabled=1
+AnnotateStartValue=1
+AnnotationIndexControlEnabled=0
+AnnotateSuffix=
+AnnotateScope=All
+AnnotateOrder=-1
+DoLibraryUpdate=1
+DoDatabaseUpdate=1
+ClassGenCCAutoEnabled=1
+ClassGenCCAutoRoomEnabled=0
+ClassGenNCAutoScope=None
+DItemRevisionGUID=
+GenerateClassCluster=0
+DocumentUniqueId=
 
 [GeneratedDocument1]
 DocumentPath=Project Outputs\Design Rule Check - Desk Cube Board 3 Square.html
@@ -1510,97 +1527,92 @@ PartTypes=0
 
 [NetInfos]
 Net1=NetName=+3V3|NetColor=$006E6EFF
-Net2=NetName=ADC_BAT|NetColor=$00A07BC2
-Net3=NetName=ADC_BAT_EN|NetColor=clFuchsia
-Net4=NetName=ADC_X|NetColor=$00A07BC2
-Net5=NetName=ADC_Y|NetColor=$00A07BC2
-Net6=NetName=ADC_Z|NetColor=$00A07BC2
-Net7=NetName=BOOT0|NetColor=$00E8C59F
-Net8=NetName=BTN_1|NetColor=$003891E6
-Net9=NetName=BTN_2|NetColor=$003891E6
-Net10=NetName=BTN_3|NetColor=$003891E6
-Net11=NetName=BUZZER_EN|NetColor=clFuchsia
-Net12=NetName=GND|NetColor=$00FF6E6E
-Net13=NetName=HAPTIC_EN|NetColor=clFuchsia
-Net14=NetName=I2C_SCL|NetColor=$006B7EDD
-Net15=NetName=I2C_SDA|NetColor=$006B7EDD
-Net16=NetName=NetC11_1|NetColor=$006EFF6E
-Net17=NetName=NetC12_1|NetColor=$006EFF6E
-Net18=NetName=NetC13_1|NetColor=$006EFF6E
-Net19=NetName=NetC14_1|NetColor=$0000BE00
-Net20=NetName=NetC16_1|NetColor=$006EFF6E
-Net21=NetName=NetC17_1|NetColor=$006EFF6E
-Net22=NetName=NetC18_1|NetColor=$006EFF6E
-Net23=NetName=NetC19_1|NetColor=$00A8D7B6
-Net24=NetName=NetC20_1|NetColor=$009AB1A5
-Net25=NetName=NetC21_1|NetColor=$00007756
-Net26=NetName=NetC22_1|NetColor=$00B7CCC1
-Net27=NetName=NetC5_1|NetColor=clYellow
-Net28=NetName=NetC6_1|NetColor=clYellow
-Net29=NetName=NetD1_2|NetColor=$00007756
-Net30=NetName=NetD2_2|NetColor=$007B0030
-Net31=NetName=NetD3_2|NetColor=$0087000C
-Net32=NetName=NetJ3_3|NetColor=$00FFFF6E
-Net33=NetName=NetJ3_4|NetColor=$00FFFF6E
-Net34=NetName=NetJ3_5|NetColor=$00FFFF6E
-Net35=NetName=NetJ3_6|NetColor=$00FFFF6E
-Net36=NetName=NetJ3_7|NetColor=$00FFFF6E
-Net37=NetName=NetJ5_3|NetColor=$00FFFF6E
-Net38=NetName=NetJ5_4|NetColor=$00FFFF6E
-Net39=NetName=NetJ5_5|NetColor=$00FFFF6E
-Net40=NetName=NetJ5_6|NetColor=$00FFFF6E
-Net41=NetName=NetJ5_7|NetColor=$00FFFF6E
-Net42=NetName=NetJ7_3|NetColor=clAqua
-Net43=NetName=NetJ7_4|NetColor=clAqua
-Net44=NetName=NetJ7_5|NetColor=clAqua
-Net45=NetName=NetJ7_6|NetColor=clAqua
-Net46=NetName=NetJ7_7|NetColor=clAqua
-Net47=NetName=NetP1_2|NetColor=clYellow
-Net48=NetName=NetP1_3|NetColor=clYellow
-Net49=NetName=NetR10_1|NetColor=$003891E6
-Net50=NetName=NetR11_1|NetColor=$00FF6EFF
-Net51=NetName=NetR12_1|NetColor=$0000BE00
-Net52=NetName=NetR14_1|NetColor=$00311F42
-Net53=NetName=NetR5_1|NetColor=$003891E6
-Net54=NetName=NetR6_1|NetColor=clFuchsia
-Net55=NetName=NetR7_1|NetColor=clFuchsia
-Net56=NetName=NetR8_1|NetColor=$00311F42
-Net57=NetName=NetR9_1|NetColor=$003891E6
-Net58=NetName=NetU1_10|NetColor=$0000BE00
-Net59=NetName=NetU1_12|NetColor=$006EFF6E
-Net60=NetName=NetU1_13|NetColor=$005C4D4D
-Net61=NetName=NetU1_14|NetColor=$00FFFF6E
-Net62=NetName=NetU1_15|NetColor=$00FFFF6E
-Net63=NetName=NetU1_18|NetColor=$000083FD
-Net64=NetName=NetU1_19|NetColor=$000083FD
-Net65=NetName=NetU1_20|NetColor=$000083FD
-Net66=NetName=NetU1_25|NetColor=$005C4D4D
-Net67=NetName=NetU1_26|NetColor=$00FFFF6E
-Net68=NetName=NetU1_27|NetColor=$00FFFF6E
-Net69=NetName=NetU1_28|NetColor=$00FFFF6E
-Net70=NetName=NetU1_29|NetColor=$00FFFF6E
-Net71=NetName=NetU1_6|NetColor=$0000BE00
-Net72=NetName=NetU1_7|NetColor=$006EFF6E
-Net73=NetName=NetU1_8|NetColor=$006EFF6E
-Net74=NetName=NetU1_9|NetColor=$006EFF6E
-Net75=NetName=NetU2_5|NetColor=clFuchsia
-Net76=NetName=NetU4_2|NetColor=clFuchsia
-Net77=NetName=NRST|NetColor=$00E8C59F
-Net78=NetName=OLED_BLK|NetColor=clAqua
-Net79=NetName=OLED_BLK_EN|NetColor=clFuchsia
-Net80=NetName=OLED_CS|NetColor=clAqua
-Net81=NetName=OLED_DC|NetColor=clAqua
-Net82=NetName=OLED_RST|NetColor=clAqua
-Net83=NetName=SPI_MOSI|NetColor=clAqua
-Net84=NetName=SPI_SCK|NetColor=clAqua
-Net85=NetName=ST_PIN|NetColor=clFuchsia
-Net86=NetName=SWCLK|NetColor=$00D6A7B4
-Net87=NetName=SWDIO|NetColor=$00BDA6D5
-Net88=NetName=USB_DM|NetColor=$004D1220
-Net89=NetName=USB_DP|NetColor=$004D1220
-Net90=NetName=VBAT|NetColor=$001D7638
-Net91=NetName=VBUS|NetColor=$007DC493
-Net92=NetName=VSYS|NetColor=$004FA86A
+Net2=NetName=+3V3A|NetColor=$00A6A6F4
+Net3=NetName=3V3_PMU|NetColor=$00A6A6F4
+Net4=NetName=AC1|NetColor=$00AFA576
+Net5=NetName=AC2|NetColor=$00AFA576
+Net6=NetName=ACC_INT|NetColor=$00FF00FF
+Net7=NetName=ADP_S|NetColor=$007DC493
+Net8=NetName=AD_EN|NetColor=$00AFA576
+Net9=NetName=BATG|NetColor=$00A8D7B6
+Net10=NetName=BAT_F|NetColor=$001D7638
+Net11=NetName=BAT_IN|NetColor=$001D7638
+Net12=NetName=BAT_P|NetColor=$001D7638
+Net13=NetName=BOOT0|NetColor=$00E8C59F
+Net14=NetName=BOOT1|NetColor=$00AFA576
+Net15=NetName=BOOT2|NetColor=$00AFA576
+Net16=NetName=BTN_1|NetColor=$003891E6
+Net17=NetName=BTN_2|NetColor=$003891E6
+Net18=NetName=BUZZER_EN|NetColor=$00FF00FF
+Net19=NetName=BUZZ_G|NetColor=$0099E5FF
+Net20=NetName=BUZZ_N|NetColor=$0099E5FF
+Net21=NetName=CC1|NetColor=$00A74E67
+Net22=NetName=CC2|NetColor=$00A74E67
+Net23=NetName=CLAMP1|NetColor=$00AFA576
+Net24=NetName=CLAMP2|NetColor=$00AFA576
+Net25=NetName=COIL_A|NetColor=$00AFA576
+Net26=NetName=COM1|NetColor=$00AFA576
+Net27=NetName=COM2|NetColor=$00AFA576
+Net28=NetName=FOD|NetColor=$00AFA576
+Net29=NetName=GND|NetColor=$00FF6E6E
+Net30=NetName=HAPTIC_EN|NetColor=$00FF00FF
+Net31=NetName=HAP_N|NetColor=$0099E5FF
+Net32=NetName=HAP_P|NetColor=$0099E5FF
+Net33=NetName=HAP_REG|NetColor=$0099E5FF
+Net34=NetName=I2C_SCL|NetColor=$006B7EDD
+Net35=NetName=I2C_SDA|NetColor=$006B7EDD
+Net36=NetName=ILIM|NetColor=$00AFA576
+Net37=NetName=LED_EN|NetColor=$00FF00FF
+Net38=NetName=LED_K|NetColor=$0099E5FF
+Net39=NetName=NRST|NetColor=$00E8C59F
+Net40=NetName=PMU_IRQ|NetColor=$00FF00FF
+Net41=NetName=PMU_L|NetColor=$00A8D7B6
+Net42=NetName=PMU_LX|NetColor=$00A8D7B6
+Net43=NetName=PMU_SW|NetColor=$00A8D7B6
+Net44=NetName=PMU_VREF|NetColor=$00A8D7B6
+Net45=NetName=PMU_VRTC|NetColor=$00A8D7B6
+Net46=NetName=PWR_BTN|NetColor=$003891E6
+Net47=NetName=QI_TS|NetColor=$00AFA576
+Net48=NetName=RECT|NetColor=$00AFA576
+Net49=NetName=RTC_VBK|NetColor=$0099E5FF
+Net50=NetName=SCR_CLK|NetColor=$00FFFF00
+Net51=NetName=SCR_CS|NetColor=$00FFFF00
+Net52=NetName=SCR_D0|NetColor=$00FFFF00
+Net53=NetName=SCR_D1|NetColor=$00FFFF00
+Net54=NetName=SCR_D2|NetColor=$00FFFF00
+Net55=NetName=SCR_D3|NetColor=$00FFFF00
+Net56=NetName=SCR_PWR_EN|NetColor=$00FF00FF
+Net57=NetName=SCR_RST|NetColor=$00FFFF00
+Net58=NetName=SCR_TE|NetColor=$00FFFF00
+Net59=NetName=SPK_AUDIO|NetColor=$00A07BC2
+Net60=NetName=SPK_EN|NetColor=$00FF00FF
+Net61=NetName=SPK_INN|NetColor=$00A07BC2
+Net62=NetName=SPK_INP|NetColor=$00A07BC2
+Net63=NetName=SPK_OUTN|NetColor=$00A07BC2
+Net64=NetName=SPK_OUTP|NetColor=$00A07BC2
+Net65=NetName=SWCLK|NetColor=$00D6A7B4
+Net66=NetName=SWDIO|NetColor=$00BDA6D5
+Net67=NetName=SW_A|NetColor=$00D4B800
+Net68=NetName=SW_B|NetColor=$00D4B800
+Net69=NetName=THERM|NetColor=$00A8D7B6
+Net70=NetName=TP_INT|NetColor=$00E0E076
+Net71=NetName=TP_RST|NetColor=$00E0E076
+Net72=NetName=TP_SCL|NetColor=$00E0E076
+Net73=NetName=TP_SDA|NetColor=$00E0E076
+Net74=NetName=TP_VDD|NetColor=$00E0E076
+Net75=NetName=USB_5V|NetColor=$007DC493
+Net76=NetName=USB_D_N|NetColor=$004D1220
+Net77=NetName=USB_D_P|NetColor=$004D1220
+Net78=NetName=USB_GATE|NetColor=$00A8D7B6
+Net79=NetName=VBAT|NetColor=$001D7638
+Net80=NetName=VBUS|NetColor=$007DC493
+Net81=NetName=VCAP|NetColor=$00A6A6F4
+Net82=NetName=VCI_EN|NetColor=$00FF00FF
+Net83=NetName=VCI_EN_P|NetColor=$00FF00FF
+Net84=NetName=VMID|NetColor=$00A8D7B6
+Net85=NetName=VSCR|NetColor=$00D4B800
+Net86=NetName=VSCR_FB|NetColor=$00D4B800
+Net87=NetName=VSYS|NetColor=$004FA86A
 
 [Comparison Options]
 ComparisonOptions0=Kind=Net|MinPercent=75|MinMatch=3|ShowMatch=0|UseName=-1|InclAllRules=0
