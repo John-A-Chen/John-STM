@@ -1,0 +1,13 @@
+# Starts the STM32 program on a simulated board 3. The simulator window runs this for you.
+using sysbus
+include @renode/DeskCube.cs
+mach create "Desk cube"
+machine LoadPlatformDescription @renode/board3.repl
+logLevel 1
+
+macro reset
+"""
+    sysbus LoadELF @build/firmware/desk_cube.elf
+"""
+runMacro $reset
+start

@@ -1,0 +1,20 @@
+# Sets the time, restarts the processor and checks that the clock chip kept it. Firmware only.
+wait 2500
+turn right
+wait 600
+tap 368 240
+wait 400
+# One hour back is at (128,306) as you see it, or (306,351) on the panel. Next and Save are at (347,408), or (408,132).
+tap 306 351
+wait 600
+shot 40-set-time
+tap 408 132
+wait 400
+tap 408 132
+wait 400
+turn upright
+wait 600
+shot 41-one-hour-back
+restart
+wait 3000
+shot 42-after-restart

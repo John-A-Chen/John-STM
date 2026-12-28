@@ -1,0 +1,27 @@
+# A full five-minute timer, including the alarm. The quick simulator skips through it in seconds.
+turn left
+wait 2500
+# The 5 minute button is at (87,264) as you see it, or (215,87) on the panel
+tap 215 87
+wait 300
+shot 20-five-minutes
+press a
+wait 60000
+turn down
+wait 200000
+expect screen off
+expect vibrations 2
+expect beeps no
+wait 45000
+expect screen on
+expect beeps yes
+shot 21-alarm
+turn left
+wait 500
+press a
+wait 300
+# Forget the beeps so far, then make sure there are no more
+expect beeps any
+wait 2500
+expect beeps no
+shot 22-alarm-stopped

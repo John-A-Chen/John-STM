@@ -1,0 +1,121 @@
+# Goes through every screen and control. Runs on the quick simulator and on the STM32 program.
+# Taps use the panel's own coordinates, so they are turned when the cube is on its side.
+wait 400
+expect screen on
+expect brightness 60
+shot 01-start
+wait 1800
+shot 02-clock
+window window-clock
+
+# Top buttons change the brightness
+press b
+wait 200
+expect brightness 80
+shot 03-brightness
+press a
+press a
+wait 200
+expect brightness 40
+press b
+wait 2000
+expect brightness 60
+expect vibrations 0
+
+# Left side: timer. Start is at (240,370) as you see it, or (109,240) on the panel.
+turn left
+wait 600
+shot 04-timer
+window window-timer
+tap 109 240
+wait 1500
+shot 05-timer-running
+press a
+wait 300
+shot 06-timer-paused
+press b
+wait 300
+shot 07-timer-reset
+expect vibrations 3
+
+# Right side: settings
+turn right
+wait 600
+shot 08-settings
+window window-settings
+# Sound is at (98,228) as you see it, or (228,381) on the panel
+tap 228 381
+wait 500
+shot 09-sound-off
+tap 228 381
+wait 500
+expect vibrations 2
+# Set the time, look at both pages, then go back without saving
+tap 368 240
+wait 400
+shot 10-set-time
+tap 408 132
+wait 400
+shot 11-set-date
+tap 408 346
+wait 300
+tap 408 346
+wait 300
+shot 12-back-to-settings
+
+# On its back: the picture
+turn back
+wait 600
+shot 13-picture
+
+# In-between angles and a quick flick must not change the screen
+turn left
+wait 150
+turn back
+wait 600
+shot 14-picture-again
+
+# Screen down: sleep within 2 seconds, awake within 1
+turn down
+wait 1900
+expect screen off
+turn upright
+wait 900
+expect screen on
+shot 15-awake
+
+# Docking wakes it even when it is asleep
+turn down
+wait 1900
+expect screen off
+expect vibrations 0
+turn upright
+wait 100
+dock on
+wait 2200
+expect screen on
+expect vibrations 1
+shot 16-charging
+window window-charging
+wait 5500
+shot 17-clock-docked
+dock off
+wait 300
+
+# Power button turns the screen off and on
+press power
+wait 300
+expect screen off
+press power
+wait 300
+expect screen on
+
+# Low and empty battery
+battery 12
+wait 1300
+shot 18-battery-low
+battery 0
+wait 1300
+shot 19-battery-empty
+wait 3500
+expect screen off

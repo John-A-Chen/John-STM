@@ -1,0 +1,94 @@
+// Board 3: an STM32U575CIT6 and the parts wired to it. Pin numbers match the Altium sheets.
+
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x200000
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0xC0000
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    priorityMask: 0xF0
+    systickFrequency: 160000000
+    IRQ -> cpu@0
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m33"
+    nvic: nvic
+    PerformanceInMips: 160
+
+rcc: DeskCube.U5Clocks @ sysbus 0x46020C00
+pwr: DeskCube.U5Power @ sysbus 0x46020800
+
+// Registers the firmware sets but the simulation doesn't act on
+flash_ctrl: Memory.ArrayMemory @ sysbus 0x40022000
+    size: 0x400
+icache: Memory.ArrayMemory @ sysbus 0x40030400
+    size: 0x400
+octospim: Memory.ArrayMemory @ sysbus 0x420C4000
+    size: 0x400
+
+exti: IRQControllers.STM32WBA_EXTI @ sysbus 0x46022000
+    numberOfOutputLines: 24
+    [0-15] -> nvic@[11-26]
+
+gpioPortA: GPIOPort.STM32_GPIOPort @ sysbus <0x42020000, +0x400>
+    modeResetValue: 0xABFFFFFF
+    outputSpeedResetValue: 0x08000000
+    pullUpPullDownResetValue: 0x64000000
+    [0, 3-15] -> exti#0@[0, 3-15]
+    1 -> exti#0@1 | touch@0
+    2 -> exti#0@2 | screen@1
+
+gpioPortB: GPIOPort.STM32_GPIOPort @ sysbus <0x42020400, +0x400>
+    modeResetValue: 0xFFFFFEBF
+    outputSpeedResetValue: 0x00000080
+    pullUpPullDownResetValue: 0x00000100
+    [0-8, 10-15] -> exti#1@[0-8, 10-15]
+    9 -> exti#1@9 | vibration@0
+
+gpioPortH: GPIOPort.STM32_GPIOPort @ sysbus <0x42021C00, +0x400>
+    modeResetValue: 0x000000CF
+    [2-15] -> exti#7@[2-15]
+    0 -> exti#7@0 | screen@2
+    1 -> exti#7@1 | screen@0
+
+timer4: Timers.STM32_Timer @ sysbus 0x40000800
+    initialLimit: 0xFFFF
+    frequency: 160000000
+
+i2c1: I2C.STM32F7_I2C @ sysbus 0x40005400
+i2c2: I2C.STM32F7_I2C @ sysbus 0x40005800
+
+dma: DeskCube.U5Dma @ sysbus 0x40020000
+    IRQ -> nvic@29
+
+octospi: DeskCube.U5OctoSpi @ sysbus 0x420D1400
+    dma: dma
+    screen: screen
+    IRQ -> nvic@76
+
+screen: DeskCube.Co5300 @ sysbus
+    TearingEffect -> gpioPortA@3
+
+touch: DeskCube.Cst9220 @ i2c2 0x5A
+    IRQ -> gpioPortB@12
+
+charger: DeskCube.Axp2101 @ i2c1 0x34
+    IRQ -> gpioPortA@10
+
+motion: DeskCube.MotionSocket @ i2c1 0x18
+
+vibration: DeskCube.Drv2605 @ i2c1 0x5A
+
+clock: DeskCube.Rv3028 @ i2c1 0x52
+
+link: DeskCube.CubeLink @ sysbus
+    screen: screen
+    touch: touch
+    charger: charger
+    vibration: vibration
+    motion: motion
+    clock: clock
+    buzzer: timer4
+    ButtonA -> gpioPortA@8
+    ButtonB -> gpioPortA@9

@@ -1,0 +1,24 @@
+# Restarts with parts left off, to check that the start-up screen names them. Firmware only.
+wait 2500
+missing touch
+restart
+wait 700
+shot 30-no-touch
+# Touch can't press Continue, so it carries on by itself
+wait 6500
+shot 31-carried-on
+missing battery,vibration
+restart
+wait 700
+shot 32-no-battery
+tap 240 394
+wait 600
+shot 33-continued
+missing motion
+restart
+wait 700
+shot 34-no-motion
+missing clock
+restart
+wait 700
+shot 35-no-clock
