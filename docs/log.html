@@ -19,7 +19,14 @@ footer{margin-top:48px;font-size:14px;color:#9fadbd}
 @media print{@page{size:A4;margin:14mm}:root{color-scheme:light}body{background:#fff;color:#1b2530;font-size:10pt}nav{display:none}main{max-width:none;padding:0}h1,h2,h3,strong,th,tr:first-child>th:not(:only-child):not([scope=row]),thead th{color:#0d2238}a{color:#1b4f86;text-decoration:none}th,td{border-color:#c9d3dd;padding:5px 8px 5px 0}figcaption,footer,.date{color:#4c5a68}h2,h3{break-after:avoid}figure,tr{break-inside:avoid}.src,.src.p,.src.b{background:#eef2f6;color:#1b2530}.scroll,.wide{overflow:visible}.req table,.wide table{min-width:0}}
 </style>
 <main><nav aria-label="Documents"><a href="index.html">Overview</a><a href="schematics.html">Schematics</a><a href="wiring.html">Wiring</a><a href="parts.html">Parts</a><a href="checks.html">Checks</a><a href="simulation.html">Simulation</a><a href="bring-up.html">First power-up</a><a href="requirements.html">Requirements</a><a href="log.html" aria-current="page">Log</a></nav>
-<h1>Engineering log</h1><p>What was done, what was found and what comes next. Newest first.</p><section id="log"><h2>Entries</h2><article><span class="date">28 December 2026</span><h3>Four via holes made bigger</h3><ul>
+<h1>Engineering log</h1><p>What was done, what was found and what comes next. Newest first.</p><section id="log"><h2>Entries</h2><article><span class="date">28 December 2026</span><h3>UI tester that runs in a browser</h3><ul>
+<li>Added a tool that builds the cube’s real screen code on your own computer and runs it on a virtual cube in the browser. Anyone can change a screen or drop in their own. Instructions are in the readme.</li>
+<li>Tried it with a typo, a crash and an endless loop. It points to the line, says why the code crashed, and notices when it stops responding.</li>
+<li>Tested on Windows only so far.</li></ul></article>
+<article><span class="date">28 December 2026</span><h3>Case finished in SolidWorks</h3><ul>
+<li>Drew the 60 × 55 mm case as real SolidWorks parts, with the board, battery, screen, speaker, coil and magnet ring in place. Apart from the screw threads, no parts overlap in the model.</li>
+<li>Rendered it assembled, exploded and cut in half. Nothing has been printed yet.</li></ul></article>
+<article><span class="date">28 December 2026</span><h3>Four via holes made bigger</h3><ul>
 <li>The four ground vias under U9 had 0.2 mm holes. They’re now 0.3 mm, like every other via, because the factory charges extra for smaller ones. Nothing else on the board changed.</li>
 <li>The rule check still shows only the four mask slivers at U5.</li></ul></article>
 <article><span class="date">28 December 2026</span><h3>Parts list with real part numbers</h3><ul>
