@@ -19,7 +19,42 @@ footer{margin-top:48px;font-size:14px;color:#9fadbd}
 @media print{@page{size:A4;margin:14mm}:root{color-scheme:light}body{background:#fff;color:#1b2530;font-size:10pt}nav{display:none}main{max-width:none;padding:0}h1,h2,h3,strong,th,tr:first-child>th:not(:only-child):not([scope=row]),thead th{color:#0d2238}a{color:#1b4f86;text-decoration:none}th,td{border-color:#c9d3dd;padding:5px 8px 5px 0}figcaption,footer,.date{color:#4c5a68}h2,h3{break-after:avoid}figure,tr{break-inside:avoid}.src,.src.p,.src.b{background:#eef2f6;color:#1b2530}.scroll,.wide{overflow:visible}.req table,.wide table{min-width:0}}
 </style>
 <main><nav aria-label="Documents"><a href="index.html">Overview</a><a href="schematics.html">Schematics</a><a href="wiring.html">Wiring</a><a href="parts.html">Parts</a><a href="checks.html">Checks</a><a href="simulation.html">Simulation</a><a href="bring-up.html">First power-up</a><a href="requirements.html">Requirements</a><a href="log.html" aria-current="page">Log</a></nav>
-<h1>Engineering log</h1><p>What was done, what was found and what comes next. Newest first.</p><section id="log"><h2>Entries</h2><article><span class="date">25 December 2026</span><h3>Battery thermistor and covered vias</h3><ul>
+<h1>Engineering log</h1><p>What was done, what was found and what comes next. Newest first.</p><section id="log"><h2>Entries</h2><article><span class="date">28 December 2026</span><h3>Four via holes made bigger</h3><ul>
+<li>The four ground vias under U9 had 0.2 mm holes. They’re now 0.3 mm, like every other via, because the factory charges extra for smaller ones. Nothing else on the board changed.</li>
+<li>The rule check still shows only the four mask slivers at U5.</li></ul></article>
+<article><span class="date">28 December 2026</span><h3>Parts list with real part numbers</h3><ul>
+<li>Gave every fitted part a maker and part number, in the Altium sheets and in the <a href="parts.html">parts list</a>. Altium’s BOM file looks up stock and prices.</li>
+<li>Swapped parts that had sold out. The motion sensor is now an IIS2DLPC and the three P-channel MOSFETs are SSM3J332R. The sensor has the same pins, address and ID, so the code doesn’t change.</li>
+<li>Nearly used a 4.7 µH inductor for L1, which needs 0.47 µH. The number looked right, but the datasheet didn’t. L1 is now an MPL-AL4020-R47.</li>
+<li>F1, L2 and L3 no longer have old data behind them.</li>
+<li>Still to find: the screen socket J7, the charger chip U5 and the clock chip U11.</li></ul></article>
+<article><span class="date">28 December 2026</span><h3>New screens to match the case</h3><ul>
+<li>Redrew every screen for its real size, 38.8 mm. The time is 10 mm tall, the smallest letters are 2.3 mm and every button is at least 6.8 mm. Before, the date was about 1.3 mm.</li>
+<li>Kept the background black, since black pixels are off on an AMOLED. The stepped corners, ivory, coral and pixel heart come from the case.</li>
+<li>Five hearts show the battery, and 60 blocks around the edge show the seconds or the time left.</li>
+<li>All five test scripts pass on the STM32 program in the simulator. It still hasn’t run on a real board.</li></ul></article>
+<article><span class="date">28 December 2026</span><h3>Battery socket turned</h3><ul>
+<li>Turned the battery socket P2 a quarter turn, so the plug slides in from the middle. JP1 stood in its way before.</li>
+<li>Took off one ground via that a socket pin landed on. The rule check still shows only the four mask slivers at U5.</li>
+<li>Left the ten 5002 wire terminals, J3 to J6 and J8 to J13, off the parts to buy. Wires solder straight into the holes, and a probe can touch them.</li></ul></article>
+<article><span class="date">27 December 2026</span><h3>Clock chip, button cut-outs and USB on the back</h3><ul>
+<li>Added U11, a clock chip with its own crystal, so the time no longer drifts by minutes a day. A bare crystal would have needed its two capacitors where there’s no room.</li>
+<li>Moved USB-C and the three top buttons to the back, and cut the board away under each button, like board 2.</li>
+<li>Put the boot and reset buttons either side of the USB port.</li>
+<li>Swapped the power header with the 5 V and ground points. The battery trace went from 13.5 mm to 5 mm, and its voltage drop from 20 mV to 7 mV.</li>
+<li>Set the USB data lines up as a differential pair.</li>
+<li>Redid the silkscreen. Wire points now say what they’re for, and part labels are 0.8 mm tall.</li>
+<li>Gave every net a colour by job, on the sheets and the board. Only 17 of 86 had one.</li>
+<li>Added a second via at two of the three VBAT layer changes, which carry up to 1.5 A. The third, beside U5, has no room.</li>
+<li>Found ground copper running into the button cut-outs, which Altium’s rule check doesn’t report, and trimmed it back.</li>
+<li>Rule check items fell from 189 to 5. See <a href="checks.html">checks</a>.</li>
+<li>Added the clock chip to the firmware and the simulator, and fixed the simulator’s button order.</li></ul></article>
+<article><span class="date">26 December 2026</span><h3>Cleaner traces and first firmware</h3><ul>
+<li>Tidied the traces by hand. The ground on the back went from 8 pieces to 4, and the vias from 245 to 241.</li>
+<li>Ran the <a href="checks.html">rule check</a> again. No shorts, spacing faults or missing connections.</li>
+<li>Set up the pins in CubeMX, which found no conflicts, and wrote the first firmware. It runs in a simulator but not on a real board yet.</li>
+<li>Found that the board has no 32.768 kHz crystal, so the clock could drift by minutes a day. Still to decide.</li></ul></article>
+<article><span class="date">25 December 2026</span><h3>Battery thermistor and covered vias</h3><ul>
 <li>Swapped R20 for a thermistor on leads, MF52B 103F3435-100. The old one sat on the board and couldn’t feel the battery.</li>
 <li>Put its two holes on the back, beside the battery plug and below the drawing. That took one more via, so there are now 245.</li>
 <li>Covered every via with solder mask. The first routing script asked for this, but Altium didn’t keep the setting, so it’s now a design rule.</li>

@@ -4,9 +4,9 @@ A battery-powered desk clock, timer and toy in a 60 mm cube. Turn it over to cha
 
 ![Front and back of the third board, to scale](docs/images/board.svg)
 
-**Status:** the third board is designed and routed, but hasn't been ordered or powered. There is no firmware yet.
+**Status:** the third board is designed and routed, but hasn't been ordered or powered. The firmware runs in a simulator, but not on a real board yet.
 
-[Write-up](https://john-a-chen.github.io/projects/john-stm.html) · [Board design](https://john-a-chen.github.io/projects/john-stm/design.html) · [Checks and simulation](https://john-a-chen.github.io/projects/john-stm/checks.html) · [Summary (PDF)](docs/Desk%20Cube%20Board%203.pdf) · [Parts list](docs/parts-list.csv)
+[Write-up](https://john-a-chen.github.io/projects/john-stm.html) · [Summary (PDF)](docs/Desk%20Cube%20Board%203.pdf) · [Parts list](docs/parts-list.csv)
 
 ## The third board
 
@@ -17,16 +17,25 @@ A battery-powered desk clock, timer and toy in a 60 mm cube. Turn it over to cha
 - Charges on a MagSafe dock or over USB-C, which also loads code
 - 2000 mAh battery, with an AXP2101 for charging, battery level and 3.3 V
 - Motion sensor, speaker, buzzer, vibration motor and three buttons
-- 45 × 45 mm, four layers, 129 parts
+- Clock chip with its own crystal
+- 45 × 45 mm, four layers, 132 parts
 
 | Schematics | |
 | --- | --- |
 | [Microcontroller and USB-C](docs/images/schematic-mcu.svg) | [Power](docs/images/schematic-power.svg) |
-| [Screen](docs/images/schematic-screen.svg) | [Motion, sound and buttons](docs/images/schematic-peripherals.svg) |
+| [Screen](docs/images/schematic-screen.svg) | [Motion, sound, clock and buttons](docs/images/schematic-peripherals.svg) |
 
-Altium's rule check finds no shorts, clearance faults or missing connections. An LTspice simulation showed that plugging in USB could pull its voltage down to about 2 V, so two parts were added to turn the power on slowly.
+Wires and traces are coloured by job: red for 3.3 V, greens for power in, cyan for the screen, orange for buttons. Altium's rule check finds no shorts, clearance faults or missing connections. An LTspice simulation showed that plugging in USB could pull its voltage down to about 2 V, so two parts were added to turn the power on slowly.
 
 ![Top and bottom copper](docs/images/board-3-routed.png)
+
+## Firmware
+
+The same C code runs in a Windows simulator and on the STM32U575. The STM32 version can also run without a board, in [Renode](https://renode.io), with the screen and sensors simulated around it.
+
+1. Install STM32CubeIDE and the Visual Studio C++ build tools.
+2. Run `firmware/get-packages.ps1` once.
+3. Open `firmware/Quick simulator.cmd` or `firmware/STM32 simulator.cmd`. The first run builds it.
 
 ## The boards so far
 
@@ -41,6 +50,8 @@ Altium's rule check finds no shorts, clearance faults or missing connections. An
 | To see | Open |
 | --- | --- |
 | Board 3 in Altium | `hardware/pcb/altium-board3/Desk Cube Board 3.PrjPcb`, then `John.PcbDoc` |
+| Firmware in STM32CubeIDE | File > Open Projects from File System, then pick `firmware/` |
+| Pins in STM32CubeMX | `firmware/desk_cube.ioc` |
 | Board 3 documents | Download the repo and open `docs/index.html` in a browser |
 | USB and dock simulations | `hardware/simulation/usb-dock-switchover/`, in LTspice |
 | Board 2 in Altium | `hardware/pcb/altium/John STM.PrjPcb` |

@@ -1,64 +1,56 @@
-﻿Reference,Quantity,Part,Part number,Package,Fit,Note
-C1 C7 C10 C15 C21 C45 C47 C48,8,1 µF,,0603,Yes,
-C2 C3 C4 C5 C6 C8 C12 C13 C23 C24 C41 C46 C54,13,100 nF,,0603,Yes,
-C9 C11 C22,3,10 µF,,0603,Yes,
-C14 C16,2,10 µF 10 V,,0603,Yes,
-C17 C25,2,4.7 µF 10 V,,0603,Yes,
-C18,1,10 µF 16 V,,0603,Yes,
-C26,1,10 µF 10 V,,0805,Yes,
-C27 C28 C50 C51 C52,5,22 µF 10 V,,0805,Yes,
-C29 C42,2,100 nF 50 V,,0603,Yes,Starting value. Set from the measured coil
-C30,1,2.2 nF 50 V,,0603,Yes,Starting value. Set from the measured coil
-C31 C32,2,10 nF 50 V,,0603,Yes,
-C33 C34,2,47 nF 50 V,,0603,Yes,
-C35 C36,2,470 nF 25 V,,0603,Yes,
-C37 C38,2,10 µF 25 V,,0805,Yes,
-C39,1,100 nF 50 V,,0603,Yes,
-C40,1,10 µF 16 V,,0805,Yes,
-C43 C44,2,tuning capacitor,,0603,No,Coil tuning
-C49,1,1 nF,,0603,Yes,
-C53,1,1 µF,,0603,Yes,Order 16 V or higher. The simulated plug-in spike is 8.3 V
-D1 D2 D3,3,"ESD diode, 5 V",ESD9L5.0ST5G,SOD-923,Yes,
-D8,1,Yellow LED,150060YS75000,0603,Yes,
-D9,1,5 V TVS diode,,SOD-123FL,Yes,No part number set. Board 2 used SMF5.0A
-D10,1,Diode,1N4148W-7-F,SOD-123,Yes,For a magnetic buzzer. Leave off for a piezo
-F1,1,"Fuse, 2 A",,1206,Yes,"Data mismatch. Labelled 2 A, but the part behind it is a 500 mA SF-1206S050-2"
-FB1,1,"Ferrite, 120 Ω at 100 MHz",,0603,Yes,No part number set
-J1,1,USB-C port,217179-0001,,Yes,
-J3 J4 J5 J6 J8 J9 J10 J11 J12 J13,10,Solder point for a wire,5002,,Yes,
-J7,1,"Screen connector, 31 pin",AYF333135A,,Yes,Check against the real screen cable
-JP1,1,"3-pin header, 2.54 mm",61300311121,,Yes,
-L1,1,"Inductor, 0.47 µH",XFL4015-471MEC,,Yes,
-L2 L3,2,"Inductor, 1.2 µH",XFL4015-122MEC,,Yes,Data mismatch. Description behind it says 0.47 µH. Order the part number shown
-P2,1,"Battery plug, 2 pin",S2B-PH-K-S,,Yes,
-Q1 Q3 Q4,3,P-channel MOSFET,SSM3J328R,SOT-23F,Yes,
-Q2,1,N-channel MOSFET,AO3400A,SOT-23,Yes,
-R1 R3,2,5.1 kΩ,,0603,Yes,
-R2,1,10 kΩ,RC0603FR-0710KL,0603,Yes,
-R4 R8 R11 R26 R30,5,100 kΩ,,0603,Yes,
-R5 R9 R10 R36 R37,5,10 kΩ,,0603,Yes,
-R7 R38,2,1 kΩ,,0603,Yes,
-R18,1,0 Ω link,,0603,Yes,
-R19,1,0 Ω link,,0603,No,"Only for the linear U5, instead of R18"
-R20,1,10k thermistor on leads,MF52B 103F3435-100,"Two holes, 2 mm apart",Yes,Solder the leads to the two holes and tape the bead to the battery
-R22,1,470 Ω,,0603,Yes,
-R23,1,0 Ω link,,0603,Yes,Fit after 3V3_PMU measures 3.3 V
-R24 R25 R28 R29,4,4.7 kΩ,,0603,Yes,
-R27,1,1 kΩ,,0603,No,"For a piezo buzzer, instead of D10"
-R31,1,680 kΩ,,0603,Yes,
-R32,1,91 kΩ,,0603,Yes,
-R33,1,20 kΩ,,0603,Yes,
-R34,1,68 Ω,,0603,Yes,
-R35,1,196 Ω,,0603,Yes,
-R39,1,0 Ω link,,0603,No,Only if the seller says screen pin 6 needs 3.3 V fed in
-SW1,1,Reset button,B3U-1000P,,Yes,
-SW2,1,Boot button,B3U-1000P,,Yes,
-SW3 SW4 SW5,3,Top button,EVQ-P46B3M,,Yes,
-TP10 TP11 TP12 TP13 TP14,5,"Test pad, bare copper",,,Yes,
-U1,1,Microcontroller,STM32U575CIT6,LQFP-48,Yes,
-U2,1,Vibration driver,DRV2605LTDGSRQ1,VSSOP-10,Yes,
-U4,1,Motion sensor,LIS2DW12TR,LGA-12,Yes,
-U5,1,"Charger, gauge and supplies",AXP2101,"QFN-40, 5 mm",Yes,"Ask the seller for the switching or linear version, then fit R18 or R19"
-U8,1,Speaker amplifier,PAM8302AASCR,MSOP-8,Yes,
-U9,1,Qi receiver,BQ51013BRHLR,VQFN-20,Yes,
-U10,1,Screen supply,TPS63802DLAR,VSON-10,Yes,
+﻿Reference,Quantity,Part,Maker,Part number,Fit,Where,Note
+C1 C7 C10 C15 C21 C45 C47 C48 C53,9,Capacitor 1 µF 16 V X7R 0603,YAGEO,CC0603KRX7R7BB105,Yes,DigiKey,"C53 needs 16 V, and this has it"
+C2 C3 C4 C5 C6 C8 C12 C13 C23 C24 C29 C39 C41 C42 C46 C54 C55,17,Capacitor 100 nF 50 V X7R 0603,YAGEO,CC0603KRX7R9BB104,Yes,DigiKey,C29 and C42 are starting values for tuning the coil
+C9 C11 C14 C16 C18 C22,6,Capacitor 10 µF 16 V X5R 0603,Murata,ZRB18AR61C106ME01L,Yes,DigiKey,Replaces a part that sold out
+C17 C25,2,Capacitor 4.7 µF 16 V X5R 0603,YAGEO,CC0603KRX5R7BB475,Yes,DigiKey,
+C26 C37 C38 C40,4,Capacitor 10 µF 25 V X5R 0805,Murata,GRM21BR61E106KA73L,Yes,DigiKey,One 25 V part covers all four
+C27 C28 C50 C51 C52,5,Capacitor 22 µF 10 V X5R 0805,KEMET,C0805C226M8PACTU,Yes,DigiKey,The 16 V and 25 V versions are out of stock
+C30,1,Capacitor 2.2 nF 50 V C0G 0603,Samsung,CL10C222JB8NNNC,Yes,DigiKey,Starting value for tuning the coil
+C31 C32,2,Capacitor 10 nF 50 V X7R 0603,YAGEO,CC0603KRX7R9BB103,Yes,DigiKey,
+C33 C34,2,Capacitor 47 nF 50 V X7R 0603,YAGEO,CC0603KRX7R9BB473,Yes,DigiKey,
+C35 C36,2,Capacitor 470 nF 25 V X7R 0603,YAGEO,CC0603KRX7R8BB474,Yes,DigiKey,
+C43 C44,2,Coil tuning capacitor 0603,,,No,,Fit only if tuning needs it
+C49,1,Capacitor 1 nF 50 V X7R 0603,YAGEO,CC0603KRX7R9BB102,Yes,DigiKey,
+D1 D2 D3,3,ESD diode 5 V SOD-923,onsemi,ESD9L5.0ST5G,Yes,DigiKey,
+D8,1,LED yellow 0603,Würth Elektronik,150060YS75000,Yes,DigiKey,
+D9,1,TVS diode 5 V SOD-123FL,Micro Commercial Components,SMF5.0A-TP,Yes,DigiKey,
+D10,1,Diode 100 V SOD-123,Micro Commercial Components,1N4148W-TP,Yes,DigiKey,Right for a magnetic buzzer
+F1,1,Fuse 2 A slow blow 1206,Bourns,SF-1206S200-2,Yes,DigiKey,Replaces the 500 mA part that was set on the sheet
+FB1,1,Ferrite bead 120 Ω 2 A 0603,Murata,BLM18PG121SN1D,Yes,DigiKey,
+J1,1,"USB-C socket, 16 contacts",Molex,2171790001,Yes,Have it,
+J3 J4 J5 J6 J8 J9 J10 J11 J12 J13,10,Wire loop,Keystone,5002,No,,Not bought. Solder wires into the holes
+J7,1,"Screen cable socket, 31 pins, 0.3 mm",Panasonic,AYF333135A,Yes,Find a seller,Discontinued
+JP1,1,"Pin header, 3 pins, 2.54 mm",Würth Elektronik,61300311121,Yes,DigiKey,
+L1,1,Inductor 0.47 µH 4.1 × 4.1 mm,Monolithic Power Systems,MPL-AL4020-R47,Yes,Mouser,"Same pads as the Coilcraft part, which DigiKey doesn’t list and Mouser has run out of. 0.4 mm taller, so fold the screen cable clear of it"
+L2 L3,2,Inductor 1.2 µH 4.1 × 4.1 mm,Würth Elektronik,74438356012,Yes,DigiKey,"Same pads as the Coilcraft part, which DigiKey doesn’t list and Mouser has run out of. 0.6 mm taller, with room to spare"
+P2,1,"Battery socket, 2 pins, 2 mm",JST,S2B-PH-K-S,Yes,DigiKey,
+Q1 Q3 Q4,3,"MOSFET, P-channel, 30 V 6 A SOT-23F",Toshiba,"SSM3J332R,LF",Yes,DigiKey,"Replaces SSM3J328R, which is out of stock. Same package, and a higher 12 V gate limit"
+Q2,1,"MOSFET, N-channel, 30 V 5.7 A SOT-23",Alpha & Omega Semiconductor,AO3400A,Yes,DigiKey,
+R1 R3,2,Resistor 5.1 kΩ 1% 0603,YAGEO,RC0603FR-075K1L,Yes,DigiKey,
+R2 R5 R9 R10 R36 R37 R40,7,Resistor 10 kΩ 1% 0603,YAGEO,RC0603FR-0710KL,Yes,DigiKey,
+R4 R8 R11 R26 R30,5,Resistor 100 kΩ 1% 0603,YAGEO,RC0603FR-13100KL,Yes,DigiKey,
+R7 R38,2,Resistor 1 kΩ 1% 0603,Panasonic,ERJ-3EKF1001V,Yes,DigiKey,
+R18,1,High-current 0 Ω link 0603,KOA Speer,TLRZ1JTTD,Yes,DigiKey,"Switching AXP2101 only. Fit this or R19, never both"
+R19,1,High-current 0 Ω link 0603,KOA Speer,TLRZ1JTTD,No,,"Linear AXP2101 only. Fit this or R18, never both"
+R20,1,"Thermistor 10 kΩ, B 3435, 52 mm insulated leads",Vishay,NTCLE413E2103F520L,Yes,DigiKey,Same values as the MF52B it replaces
+R22,1,Resistor 470 Ω 1% 0603,YAGEO,RC0603FR-07470RL,Yes,DigiKey,
+R23,1,High-current 0 Ω link 0603,KOA Speer,TLRZ1JTTD,Yes,DigiKey,Fit after 3V3_PMU measures 3.3 V
+R24 R25 R28 R29,4,Resistor 4.7 kΩ 1% 0603,YAGEO,RC0603FR-074K7L,Yes,DigiKey,
+R27,1,Resistor 1 kΩ 1% 0603,Panasonic,ERJ-3EKF1001V,No,,"Only for a piezo buzzer, instead of D10"
+R31,1,Resistor 680 kΩ 1% 0603,Vishay,CRCW0603680KFKEA,Yes,DigiKey,
+R32,1,Resistor 91 kΩ 1% 0603,YAGEO,RC0603FR-0791KL,Yes,DigiKey,
+R33,1,Resistor 20 kΩ 1% 0603,YAGEO,RC0603FR-0720KL,Yes,DigiKey,
+R34,1,Resistor 68 Ω 1% 0603,YAGEO,RC0603FR-0768RL,Yes,DigiKey,
+R35,1,Resistor 196 Ω 1% 0603,YAGEO,RC0603FR-07196RL,Yes,DigiKey,
+R39,1,0 Ω link 0603,YAGEO,RC0603JR-070RL,No,,Only if the seller says screen pin 6 needs 3.3 V
+SW1 SW2,2,Reset and boot buttons,Omron,B3U-1000P,Yes,Have it,
+SW3 SW4 SW5,3,Top buttons,Panasonic,EVQ-P46B3M,Yes,Have it,
+TP10 TP11 TP12 TP13 TP14,5,Bare copper test pads,,,No,,"Part of the board, nothing to buy"
+U1,1,Microcontroller LQFP-48,STMicroelectronics,STM32U575CIT6,Yes,DigiKey,
+U2,1,Vibration driver VSSOP-10,Texas Instruments,DRV2605LTDGSRQ1,Yes,DigiKey,
+U4,1,Motion sensor LGA-12,STMicroelectronics,IIS2DLPCTR,Yes,DigiKey,"Replaces LIS2DW12, which is out of stock. Same pins, address and ID, so no code change"
+U5,1,"Charger, battery gauge and 3.3 V supply QFN-40",X-Powers,AXP2101,Yes,Find a seller,Not at DigiKey
+U8,1,Speaker amplifier MSOP-8,Diodes Incorporated,PAM8302AASCR,Yes,DigiKey,
+U9,1,Qi receiver VQFN-20,Texas Instruments,BQ51013BRHLR,Yes,DigiKey,
+U10,1,Screen supply VSON-10,Texas Instruments,TPS63802DLAR,Yes,DigiKey,
+U11,1,Clock with its own crystal,Micro Crystal,RV-3028-C7 32.768kHz 1ppm TA QC,Yes,Find a seller,"Out of stock at DigiKey, Mouser and LCSC"
