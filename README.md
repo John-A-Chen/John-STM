@@ -47,7 +47,7 @@ Wires and traces are coloured by job: red for 3.3 V, greens for power in, cyan f
 
 ![Every screen](docs/images/screens.png)
 
-The same C code runs in a Windows simulator and on the STM32U575. The STM32 version can also run without a board, in [Renode](https://renode.io), with the screen and sensors simulated around it.
+The Windows simulator and the STM32U575 build use the same application code. Run the STM32 build in [Renode](https://renode.io) to simulate the screen and sensors before Board 3 bring-up.
 
 1. Install STM32CubeIDE and the Visual Studio C++ build tools.
 2. Run `firmware/get-packages.ps1` once.
@@ -86,7 +86,7 @@ It’s been tested on Windows. The Linux and macOS steps haven’t been tried ye
 | UI tester | `firmware/UI tester.cmd` |
 | Firmware in STM32CubeIDE | File > Open Projects from File System, then pick `firmware/` |
 | Pins in STM32CubeMX | `firmware/desk_cube.ioc` |
-| Board 3 documents | Download the repo and open `docs/index.html` in a browser |
+| Board 3 documents | [Documentation index](docs/index.html), [wiring reference](docs/wiring.html), [design checks](docs/checks.html) and [first power-up plan](docs/bring-up.html) |
 | USB and dock simulations | `hardware/simulation/usb-dock-switchover/`, in LTspice |
 | Board 2 in Altium | `hardware/pcb/altium/John STM.PrjPcb` |
 | Board 2 without Altium | [Schematics and layout](hardware/pcb/exports/John%20STM.pdf), [parts list](hardware/pcb/exports/John%20STM.xlsx) |
@@ -111,6 +111,6 @@ Edit the files in the Altium and `solidworks/` folders. Everything in an `export
 - Buy the screen and check its cable fits the socket on the board.
 - Find sellers for the charger and clock chips.
 - Order the board and print the case.
-- Power it up one circuit at a time, then run the firmware on it.
+- Follow the [first power-up plan](docs/bring-up.html). Record the board revision and actual readings. Record the firmware commit when you run it on the board.
 
 Board 3 was routed partly by hand. Scripts drew the sheets, finished the routing and placed the labels. They’re in `hardware/pcb/altium-board3/scripts/`. The 3D model of the board includes models from the parts' makers.
